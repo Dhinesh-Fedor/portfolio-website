@@ -1,0 +1,109 @@
+---
+import { site } from '../data/site.js';
+
+// Stars are placed at build time, so they cost the visitor no JavaScript.
+let seed = 23;
+const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const stars = Array.from({ length: 110 }, () => ({
+  left: (random() * 100).toFixed(1),
+  top: (random() ** 1.3 * 72).toFixed(1),
+  size: (1 + random() ** 4 * 2).toFixed(1),
+  opacity: (0.2 + random() * 0.6).toFixed(2),
+}));
+---
+<canvas id="rain" width="0" height="0" aria-hidden="true"></canvas>
+<header id="top">
+  <div class="stars" aria-hidden="true">
+    {stars.map((s) => <i style={`left:${s.left}%;top:${s.top}%;width:${s.size}px;height:${s.size}px;opacity:${s.opacity}`} />)}
+  </div>
+
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#top">{site.title}</a>
+    <div>
+      <a href="#about">Me</a>
+      <a href="#work">Work</a>
+      <a href="#questions">Questions</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <div class="sky wrap">
+    <div>
+      <h1>Somewhere between logic and wonder.</h1>
+      <p>I’m {site.name}. I study computer science in Chennai, I’m working towards systems engineering, and I like finding out what’s underneath things.</p>
+      <div class="controls">
+        <button id="rainBtn" type="button" aria-pressed="false">Let it rain</button>
+        <button id="hoodBtn" type="button" aria-expanded="false" aria-controls="hood">Look underneath</button>
+      </div>
+    </div>
+
+    <figure>
+      <canvas id="moon" role="img" aria-label="The moon in tonight’s phase"></canvas>
+      <figcaption id="moonText">&nbsp;</figcaption>
+      <div id="hood" hidden>
+        <p>This isn’t a photo. The page takes your clock, counts the days since a known new moon, and lights a sphere from that angle.</p>
+        <dl>
+          <div><dt>Days since new moon</dt><dd id="hAge"></dd></div>
+          <div><dt>Sun angle</dt><dd id="hAngle"></dd></div>
+          <div><dt>Lit</dt><dd id="hLit"></dd></div>
+          <div><dt>Drawn in</dt><dd id="hTime"></dd></div>
+        </dl>
+        <label for="age">Move the moon through its month</label>
+        <input id="age" type="range" min="0" max="29.5" step="0.1" />
+        <button id="tonight" type="button">Back to tonight</button>
+      </div>
+    </figure>
+  </div>
+
+  <svg class="hills" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3a525a" /><stop offset="1" stop-color="#2b4048" /></linearGradient>
+      <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#243840" /><stop offset="1" stop-color="#1b2b32" /></linearGradient>
+    </defs>
+    <path fill="url(#far)" d="M0 150C90 128 150 78 236 84s112 66 206 58 132-92 236-96 150 78 246 88 142-52 236-58 178 46 280 62v122H0z" />
+    <path fill="url(#mid)" d="M0 196c120-10 196-52 320-46s190 60 330 54 210-66 346-62 280 62 444 40v78H0z" />
+    <path fill="#131f24" d="M0 232c180-24 330-26 520-12s330 20 520-2 290-14 400-4v46H0zM746 230v-34l26-17 26 17v34zM784 192v-16h6v20z" />
+    <path fill="#f2dc9a" d="M766 201h11v12h-11z" />
+  </svg>
+</header>
+
+<script>
+  import '../scripts/moon.js';
+  import '../scripts/rain.js';
+</script>
+
+<style>
+  #rain { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+  header { position: relative; min-height: min(100svh, 940px); display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(#0b1215, #142327 55%, #2c434a); }
+  .stars i { position: absolute; border-radius: 50%; background: var(--ink); }
+  nav { position: relative; z-index: 2; width: 100%; padding: 12px var(--gutter); }
+  nav, nav div { display: flex; flex-wrap: wrap; align-items: center; }
+  nav { justify-content: space-between; }
+  nav, .sky { max-width: calc(1200px + 4 * var(--gutter)); }
+  nav div { gap: 0 26px; }
+  nav a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+  nav a:hover { color: var(--lamp); }
+  .brand { font: 400 26px/1 var(--serif); }
+  .sky { position: relative; z-index: 2; flex: 1; width: 100%; padding: clamp(12px, 4svh, 48px) var(--gutter) 220px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 4vw; align-items: start; }
+  .sky > div { padding-top: 3svh; }
+  h1 { font-size: clamp(42px, 6.2vw, 86px); }
+  h1 + p { margin-top: 24px; max-width: 46ch; font-size: 19px; color: #d3dcda; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  figure { text-align: center; }
+  #moon { width: min(100%, 56svh, 500px); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; box-shadow: 0 0 120px 10px #cfe0dc26; }
+  figcaption { margin-top: 18px; color: #d3dcda; font-size: 15px; }
+  #hood { margin: 16px auto 0; max-width: 440px; text-align: left; background: #0b1215e6; border-radius: 14px; padding: 20px; font-size: 15px; line-height: 1.5; }
+  dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+  dt { color: var(--soft); font-size: 14px; }
+  dd { font: 400 23px/1.2 var(--serif); font-variant-numeric: tabular-nums; }
+  input { width: 100%; height: 44px; margin: 0 0 6px; accent-color: var(--lamp); cursor: pointer; }
+  .hills { position: absolute; bottom: -1px; left: 0; width: 100%; height: 220px; }
+  @media (max-width: 820px) {
+    header { min-height: 0; }
+    .sky { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-bottom: 170px; }
+    .sky > div { padding-top: 0; }
+    #moon { width: min(68vw, 340px); }
+    .hills { height: 160px; }
+  }
+  @media (max-width: 480px) { nav { justify-content: flex-start; } nav div { width: 100%; justify-content: space-between; gap: 0 12px; font-size: 16px; } }
+</style>

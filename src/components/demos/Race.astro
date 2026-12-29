@@ -1,0 +1,36 @@
+---
+// Mean round trips per second at 64 bytes, from the project's README.
+const lanes = [
+  { name: 'Ring buffer, polling', rate: 2050616 },
+  { name: 'Ring buffer, eventfd', rate: 276591 },
+  { name: 'Unix socket', rate: 263307 },
+  { name: 'Shared mutex', rate: 225600 },
+];
+const best = lanes[0].rate;
+---
+<div class="demo" id="race">
+  <ul>
+    {lanes.map((l) => (
+      <li data-slower={(best / l.rate).toFixed(3)}>
+        <span>{l.name}</span><b>{l.rate.toLocaleString('en-US')}</b>
+        <div class="lane"><i style={`width:${((l.rate / best) * 100).toFixed(1)}%`}></i><em><s></s></em></div>
+      </li>
+    ))}
+  </ul>
+  <button type="button" aria-pressed="false">Send messages</button>
+  <p class="note">Round trips per second with 64-byte messages. Mean of five runs on an Intel i5-11400H. The dots are slowed down enormously, but their speeds are in proportion.</p>
+</div>
+
+<script>import '../../scripts/race.js';</script>
+
+<style>
+  li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; font-size: 15px; margin-bottom: 14px; }
+  b { font-weight: 500; font-variant-numeric: tabular-nums; }
+  .lane { grid-column: 1 / -1; position: relative; height: 14px; border-radius: 7px; background: #0b1215; overflow: hidden; }
+  .lane i { position: absolute; inset: 0 auto 0 0; background: #4d6870; }
+  li:first-child .lane i { background: #8d8564; }
+  /* em is as wide as the lane minus the dot, so moving it 100% crosses the lane */
+  em { position: absolute; left: 0; top: 2px; width: calc(100% - 14px); }
+  s { display: block; margin-left: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--lamp); }
+  button { margin-top: 6px; }
+</style>

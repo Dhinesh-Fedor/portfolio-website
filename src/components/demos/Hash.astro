@@ -1,0 +1,15 @@
+<div class="demo" id="hash">
+  <label for="text">Change one letter</label>
+  <input class="field" id="text" value="friendship" autocomplete="off" spellcheck="false" maxlength="200" />
+  <div class="grid" aria-hidden="true">{Array.from({ length: 32 }, () => <i />)}</div>
+  <p class="hex"></p>
+  <p class="note">This is the text’s real SHA-256 hash, one square per byte. The cache names files the same way.</p>
+</div>
+
+<script>import '../../scripts/hash.js';</script>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; margin-top: 18px; }
+  i { aspect-ratio: 1; border-radius: 3px; background: var(--lamp); transition: opacity .25s; }
+  .hex { margin-top: 12px; font: 13px/1.6 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; color: var(--soft); min-height: 3.2em; }
+</style>

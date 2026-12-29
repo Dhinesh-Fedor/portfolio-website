@@ -1,0 +1,28 @@
+---
+const blocks = [
+  { at: 4, name: 'Stack', text: 'argc, argv, envp, auxiliary vector' },
+  { at: 3, name: 'BSS', text: 'filled with zeros' },
+  { at: 2, name: 'Data', text: 'read, write' },
+  { at: 2, name: 'Code', text: 'read, execute', code: true },
+];
+---
+<div class="demo" id="elf" data-step="5">
+  <ol>
+    {blocks.map((b) => <li data-at={b.at} class:list={[{ code: b.code }]}><b>{b.name}</b><span>{b.text}</span></li>)}
+  </ol>
+  <p class="say" aria-live="polite">Jump to the entry point. The program is running.</p>
+  <button type="button">Load a program</button>
+  <p class="note">A simplified picture of memory, not the real loader.</p>
+</div>
+
+<script>import '../../scripts/elf.js';</script>
+
+<style>
+  li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding: 11px 16px; background: #2f464e; border-radius: 4px; transition: opacity .3s, transform .3s; }
+  li + li { margin-top: 4px; }
+  li:first-child { margin-bottom: 26px; }
+  li.off { opacity: .16; transform: translateX(-10px); }
+  #elf[data-step="5"] .code { background: var(--lamp); color: var(--night); }
+  .say { min-height: 3.2em; margin: 16px 0 12px !important; }
+  @media (prefers-reduced-motion: reduce) { li { transition: none; } }
+</style>

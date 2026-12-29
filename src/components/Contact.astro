@@ -1,0 +1,25 @@
+---
+import { site } from '../data/site.js';
+---
+<footer id="contact">
+  <svg viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#dce5e1" d="M0 110C160 96 260 34 420 40s230 74 400 66 250-82 390-78 160 40 230 52v72H0z" /></svg>
+  <div class="ground">
+    <div class="wrap">
+      <h2>Still exploring. Still becoming.</h2>
+      <p>If you’re working on something close to the machine, or you’d just like to talk about one of these questions, write to me.</p>
+      <ul>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        {site.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer { background: linear-gradient(var(--night), #6d878a); color: var(--pale-ink); }
+  svg { width: 100%; height: clamp(90px, 11vw, 160px); margin-bottom: -1px; }
+  .ground { background: var(--pale); padding: clamp(36px, 5vw, 72px) var(--gutter) calc(64px + env(safe-area-inset-bottom, 0px)); }
+  p { margin-top: 20px; font-size: 19px; max-width: 58ch; }
+  ul { display: flex; flex-wrap: wrap; gap: 4px 36px; margin-top: 28px; }
+  a { display: flex; align-items: center; min-height: 48px; font: 400 clamp(19px, 2.2vw, 28px) / 1.3 var(--serif); overflow-wrap: anywhere; }
+</style>

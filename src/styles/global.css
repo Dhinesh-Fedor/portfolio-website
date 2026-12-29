@@ -1,0 +1,59 @@
+@font-face { font-family: Newsreader; src: url(/fonts/newsreader.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url(/fonts/hanken-grotesk.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --night: #0b1215;
+  --deep: #131f24;
+  --slate: #1b2b32;
+  --line: #3f5860;
+  --ink: #e9ece6;
+  --soft: #b3c2c3;
+  --lamp: #f2dc9a;
+  --pale: #dce5e1;
+  --pale-ink: #14232a;
+  --pale-soft: #40555c;
+  --serif: Newsreader, Georgia, "Times New Roman", serif;
+  --sans: "Hanken Grotesk", system-ui, sans-serif;
+  --gutter: max(5vw, 20px);
+  --space: clamp(64px, 9vw, 136px);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--deep); color: var(--ink); color-scheme: dark; font: 17px/1.6 var(--sans); overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 350; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(36px, 5vw, 62px); }
+h3 { font-size: clamp(27px, 2.7vw, 38px); line-height: 1.14; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+canvas, svg { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+
+.band { padding: var(--space) var(--gutter); }
+.wrap { max-width: calc(1200px + 2 * var(--gutter)); margin-inline: auto; }
+.tap { display: inline-flex; align-items: center; min-height: 44px; }
+
+button, .field { font: 500 16px/1 var(--sans); min-height: 46px; border-radius: 23px; border: 1px solid #8ea3a7; color: var(--ink); }
+button { padding: 0 20px; background: #0b121599; cursor: pointer; touch-action: manipulation; }
+button:hover:not(:disabled) { border-color: var(--lamp); color: var(--lamp); }
+button:disabled { opacity: .5; cursor: default; }
+button[aria-pressed=true], button[aria-expanded=true] { background: var(--lamp); border-color: var(--lamp); color: var(--night); }
+.field { width: 100%; padding: 0 18px; background: var(--night); }
+
+/* The dark half and the lit half, used wherever both sides of a thing are shown. */
+.halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dark, .lit { padding: var(--space) var(--gutter); }
+.dark { background: var(--slate); }
+.lit { background: var(--pale); color: var(--pale-ink); color-scheme: light; }
+.inner { max-width: 600px; }
+.dark > .inner { margin-left: auto; }
+@media (max-width: 820px) {
+  .halves { grid-template-columns: minmax(0, 1fr); }
+  .inner { max-width: none; }
+}
+
+.skip { position: absolute; left: -999px; z-index: 9; background: var(--lamp); color: var(--night); padding: 12px 18px; }
+.skip:focus { left: 12px; top: 12px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

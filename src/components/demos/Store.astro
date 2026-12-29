@@ -1,0 +1,29 @@
+<div class="demo" id="store">
+  <form>
+    <label for="cmd">Try SET, GET or DEL</label>
+    <div class="row">
+      <input class="field" id="cmd" value="SET rain soft" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" enterkeyhint="send" />
+      <button type="submit">Run</button>
+    </div>
+  </form>
+  <p class="reply" aria-live="polite">Ready.</p>
+  <div class="cols">
+    <div><h4>Memory</h4><ul class="mem"></ul></div>
+    <div><h4>Log on disk</h4><ol class="log"></ol></div>
+  </div>
+  <button type="button" class="crash">Crash it</button>
+  <p class="note">A toy version that runs in your browser. The real one is a C++ server.</p>
+</div>
+
+<script>import '../../scripts/store.js';</script>
+
+<style>
+  .row { display: flex; gap: 10px; }
+  .row button { flex: none; }
+  .reply { margin: 12px 0 !important; color: var(--lamp); overflow-wrap: anywhere; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .cols > div { background: var(--night); border-radius: 8px; padding: 12px 14px; min-height: 158px; }
+  h4 { margin: 0 0 6px; font-size: 14px; font-weight: 500; color: var(--soft); }
+  .cols :global(li) { font: 14px/1.7 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+  .down .mem { opacity: .4; }
+</style>

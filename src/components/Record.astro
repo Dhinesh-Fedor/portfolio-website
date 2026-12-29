@@ -1,0 +1,56 @@
+---
+import { record, skills, learning, hobbies } from '../data/profile.js';
+---
+<section class="halves">
+  <div class="dark">
+    <div class="inner">
+      <h2>On paper</h2>
+      {record.map((r) => (
+        <div class="item">
+          <h3>{r.title}</h3>
+          <p>{r.text}</p>
+          {r.link && <a class="tap" href={r.link.href}>{r.link.label}</a>}
+        </div>
+      ))}
+      <div class="item">
+        <h3>What I work with</h3>
+        <dl>{skills.map((s) => <div><dt>{s.label}</dt><dd>{s.text}</dd></div>)}</dl>
+      </div>
+    </div>
+  </div>
+  <div class="lit">
+    <div class="inner">
+      <h2>Off paper</h2>
+      <div class="item">
+        <h3>Looking for a hobby</h3>
+        <p>I don’t really have one yet. These are the ones I’m curious about.</p>
+        <ul>{hobbies.map((h) => <li>{h}</li>)}</ul>
+      </div>
+      <div class="item">
+        <h3>Still learning</h3>
+        <p>I want to get below the programs and into the system itself. I haven’t mastered any of these, which is why they’re on this side.</p>
+        <ul>{learning.map((l) => <li>{l}</li>)}</ul>
+      </div>
+      <div class="item">
+        <h3>Why Fedoraa</h3>
+        <p>Fedora is the Russian form of the Greek name Theodora, “gift of God”. I love the name. The extra a is mine.</p>
+      </div>
+      <div class="item">
+        <h3>Boring, maybe</h3>
+        <p>That’s what I sometimes call myself. I think I’m just still finding out what I like.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .item { margin-top: 44px; }
+  h3 { font-size: 27px; }
+  p { margin-top: 10px; }
+  a { text-decoration-color: var(--lamp); }
+  .lit p { color: var(--pale-soft); }
+  ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  li { padding: 7px 15px; border: 1px solid #8fa5a6; border-radius: 20px; font-size: 16px; }
+  dl div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  dt { color: var(--soft); }
+</style>
