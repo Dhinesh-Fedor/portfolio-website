@@ -1,0 +1,17 @@
+---
+import { hobbies } from '../data/profile.js';
+---
+<div id="hobbies">
+  <ul>{hobbies.map((h) => <li data-verdict={h.verdict}>{h.name}</li>)}</ul>
+  <button type="button">Pick one for me</button>
+  <p aria-live="polite">Not decided yet.</p>
+</div>
+
+<script>import '../scripts/hobbies.js';</script>
+
+<style>
+  ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  li { padding: 7px 15px; border: 1px solid var(--pale-edge); border-radius: 20px; font-size: 14.5px; }
+  li:global(.on) { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
+  p { margin-top: 12px; min-height: 3.3em; margin-bottom: -1.65em; /* room for a second line, without looking like a gap */ color: var(--pale-soft); }
+</style>

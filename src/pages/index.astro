@@ -1,19 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
+import Sky from '../components/Sky.astro';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
+import Education from '../components/Education.astro';
 import Pairs from '../components/Pairs.astro';
 import Record from '../components/Record.astro';
 import OpenQuestions from '../components/OpenQuestions.astro';
 import Contact from '../components/Contact.astro';
+import RainSwitch from '../components/RainSwitch.astro';
+import ToTop from '../components/ToTop.astro';
 ---
 <Base>
+  <Sky />
   <Hero />
-  <main id="main">
+  <main id="main" data-fade>
     <About />
-    <Pairs />
-    <Record />
-    <OpenQuestions />
+    <Education />
+    <div>
+      <Pairs />
+      <Record />
+      <OpenQuestions />
+    </div>
   </main>
-  <Contact />
+  <div data-fade>
+    <Contact />
+  </div>
+  <RainSwitch />
+  <ToTop />
+  <script>import '../scripts/arrive.js';</script>
 </Base>

@@ -1,6 +1,8 @@
 import { defineConfig } from 'astro/config';
 
+// GitHub Pages serves the site from a folder, so the workflow sets these. On your own computer it is just "/".
 export default defineConfig({
-  // Set this to your real address once you have one, e.g. 'https://example.com'
-  // site: '',
+  site: process.env.SITE_URL,
+  base: process.env.BASE_PATH ?? '/',
+  devToolbar: { enabled: false },
 });

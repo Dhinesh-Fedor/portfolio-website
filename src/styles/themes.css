@@ -1,0 +1,39 @@
+/* Two palettes for the same place: midnight, with the moon at its height, and evening, just after sunset, with the moon coming up.
+   Every section takes its colour from the first screen: its sky, its hills, or its lamplight. */
+:root {
+  color-scheme: dark;
+  --night: #05080a; --deep: #0a0f14; --line: #263039;
+  --ink: #eeeae2; --soft: #b4bcc6; --edge: #7d8996; --button: #05080a99;
+  --accent: #ffc37a; --fill: #ffc37a; --on-fill: #1c1206;
+  --pale-ink: #f1eadf; --pale-soft: #b4bcc6; --pale-edge: #5f6c7a;
+  --block: #1c262f; --bar: #4a5a6b; --bar-best: #b08a5f;
+
+  --sky: linear-gradient(#020407, #050a12 55%, #14202f); --read: transparent; --bar-top: #020407; --sky-text: #d9deea;
+  --stars: 1; --day: 0; --moon-glow: #d3e0ff57; --moon-low: 0svh; --grid: #ccd6ee80; --panel: #05080ae6;
+  --smoke: #a9b3cf; --sign: #d9b48a; --sign-ink: #ecd9ba;
+
+  --room-words: #eeeae2; --room-ink: #eeeae2; --room-says: #ffc37a;
+  --out-1: #05080a; --out-2: #1f2b38; --out-rain: #c3cdea;
+  --steam: #f3e6d2;
+
+  --moon-dim: .8; --land-dim: .74;
+  --cat: #05080a;
+}
+
+:root[data-theme="light"] {
+  --night: #121b2a; --deep: #1b2638; --line: #56647c;
+  --ink: #f8f2e8; --soft: #d0d4dd; --edge: #96a3b8; --button: #18233599;
+  --accent: #ffc78d; --fill: #ffb76e; --on-fill: #2a1505;
+  --pale-ink: #f8f2e8; --pale-soft: #d0d4dd; --pale-edge: #8391a8;
+  --block: #26354e; --bar: #63789a; --bar-best: #dd9158;
+
+  --sky: radial-gradient(75% 46% at 70% 78%, #f3b074, #dd9a72b0 38%, transparent), linear-gradient(#1f3049, #3d5273 40%, #6b7084 66%, #8b7a80);
+  --read: #18243899; --bar-top: #1f3049; --sky-text: #eff1f5;
+  --stars: .4; --day: 1; --moon-glow: #ffdcb070; --moon-low: 17svh; --grid: #ffffff70; --panel: #172235ee;
+  --smoke: #c5c9d6; --sign-ink: #fbe7c8;
+
+  --room-words: #f8f2e8; --room-ink: #f8f2e8; --room-says: #ffc78d;
+  --out-1: #2a3d5a; --out-2: #c8977a; --out-rain: #c3cde0; --steam: #f3e6d2;
+
+  --moon-dim: .72; --land-dim: .62; --cat: #0d131d;
+}

@@ -1,0 +1,223 @@
+---
+import { room } from '../data/room.js';
+import night from '../assets/window-night.webp';
+import dusk from '../assets/window-dusk.webp';
+// The room and the cat are pictures drawn by tools/room.c, with the lamp on and off. From back to front:
+// what is outside the window, the room, the cat, and then everything that moves or can be touched.
+---
+<div id="room" data-lines={JSON.stringify(room)}>
+  <div class="stage">
+    <svg viewBox="0 0 600 470" aria-hidden="true">
+      <defs>
+        <linearGradient id="outside" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--out-1)" /><stop offset="1" stop-color="var(--out-2)" /></linearGradient>
+        <radialGradient id="moonlight"><stop offset=".5" stop-color="var(--moon-glow)" stop-opacity="0" /><stop offset=".55" stop-color="var(--moon-glow)" /><stop offset="1" stop-color="var(--moon-glow)" stop-opacity="0" /></radialGradient>
+        <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="-100" x2="0" y1="0" y2="0"><stop stop-color="#9fc4ff" stop-opacity="0" /><stop offset=".65" stop-color="#bcd6ff" stop-opacity=".45" /><stop offset="1" stop-color="#fff" /></linearGradient>
+        <radialGradient id="burn"><stop stop-color="#fff" /><stop offset=".3" stop-color="#d6e6ff" stop-opacity=".7" /><stop offset="1" stop-color="#9fc4ff" stop-opacity="0" /></radialGradient>
+        <clipPath id="mouth"><ellipse cx="108" cy="371" rx="21.500" ry="7" /></clipPath><clipPath id="strip"><rect x="104" y="387.500" width="9" height="35" rx="4.500" /></clipPath>
+        <linearGradient id="inside" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a08c72" /><stop offset="1" stop-color="#4d3d2f" /></linearGradient>
+        <clipPath id="pane"><path d="M66 42h278v244H66z" /></clipPath>
+      </defs>
+      <g clip-path="url(#pane)">
+        <path fill="url(#outside)" d="M66 42h278v244H66z" />
+        <g class="few" fill="#e9ece6"><circle cx="104" cy="82" r="1.500" /><circle cx="176" cy="66" r="1.200" /><circle cx="248" cy="92" r="1.700" /><circle cx="302" cy="70" r="1.200" /></g>
+        <g class="extra" fill="#fff6dc"><circle cx="88" cy="130" r="1.500" /><circle cx="130" cy="108" r="2" /><circle cx="152" cy="146" r="1.300" /><circle cx="190" cy="118" r="1.600" /><circle cx="222" cy="62" r="2.100" /><circle cx="236" cy="138" r="1.300" /><circle cx="272" cy="120" r="1.800" /><circle cx="286" cy="152" r="1.400" /><circle cx="318" cy="112" r="2" /><circle cx="120" cy="60" r="1.400" /><circle cx="324" cy="146" r="1.300" /></g>
+        <!-- The same moon as on the page, copied here by room.js, craters and all. -->
+        <g class="moon"><circle cx="262" cy="86" r="50" fill="url(#moonlight)" /><image id="paneMoon" x="235" y="59" width="54" height="54" /></g>
+        <g transform="translate(84 48) rotate(24)"><g class="shooting">
+          <path class="trail" fill="url(#trail)" d="M0 0L-105-.4V.4z" /><path class="trail" fill="url(#trail)" d="M1-2.200L-62 0 1 2.200z" />
+          <circle r="9" fill="url(#burn)" /><circle r="2.300" fill="#fff" />
+        </g></g>
+        <image class="by-night" href={night.src} x="70" y="117" width="270" height="165.500" />
+        <image class="by-dusk" href={dusk.src} x="70" y="117" width="270" height="165.500" />
+        <path id="paneflash" fill="#dfe6ff" opacity="0" d="M70 46h270v236H70z" />
+      </g>
+    </svg>
+    <canvas id="glass" class="glass" aria-hidden="true"></canvas>
+    <div class="view lit"></div><div class="view unlit"></div>
+    <div class="fur sitting"><i></i></div><div class="fur hanging"><i></i></div><div class="fur sleeping"><i></i></div>
+    <svg class="things" viewBox="0 0 600 470" role="group" aria-label="A small warm room, with things you can touch">
+      <defs><radialGradient id="iris" cy=".35"><stop stop-color="#e6e88f" /><stop offset=".7" stop-color="#a9b34e" /><stop offset="1" stop-color="#6c7430" /></radialGradient></defs>
+      <path class="touch" fill="transparent" d="M58 34h294v270H58z" data-thing="window" role="button" tabindex="0" aria-label="The window" />
+      <circle class="touch" fill="transparent" cx="262" cy="88" r="32" data-thing="moon" role="button" tabindex="0" aria-label="The moon in the window" />
+      <path class="stickers" d="M393.4 23.1L394.2 28.0L399.0 29.2L394.6 31.4L394.9 36.4L391.4 32.9L386.8 34.7L389.1 30.3L385.9 26.6L390.8 27.3zM426.8 9.9L426.0 13.3L428.8 15.4L425.3 15.7L424.1 19.0L422.8 15.7L419.3 15.7L422.0 13.4L420.9 10.0L423.9 11.9zM560.6 22.0L561.7 26.1L565.9 26.7L562.3 29.0L563.0 33.2L559.7 30.5L556.0 32.5L557.5 28.5L554.5 25.6L558.7 25.8zM584.2 54.1L583.7 57.2L586.4 58.8L583.3 59.4L582.6 62.5L581.1 59.7L577.9 59.9L580.1 57.7L578.9 54.7L581.8 56.1zM401.5 69.2L399.9 71.9L401.7 74.5L398.7 73.8L396.8 76.3L396.5 73.2L393.5 72.2L396.4 71.0L396.4 67.8L398.5 70.2zM580.1 111.3L580.4 116.2L585.0 117.9L580.4 119.7L580.3 124.6L577.1 120.8L572.4 122.2L575.1 118.0L572.3 114.0L577.1 115.2zM559.2 154.2L558.0 157.5L560.6 159.9L557.1 159.8L555.6 163.0L554.6 159.6L551.1 159.2L554.1 157.2L553.4 153.8L556.2 155.9zM396.3 126.5L396.2 130.7L400.0 132.5L395.9 133.7L395.4 137.8L393.0 134.3L388.9 135.1L391.5 131.8L389.5 128.1L393.4 129.5zM414.4 164.0L415.1 166.7L417.9 167.1L415.5 168.7L416.0 171.5L413.8 169.7L411.3 171.0L412.4 168.4L410.3 166.4L413.2 166.5zM587.9 173.2L586.7 175.8L588.5 177.9L585.7 177.5L584.3 179.9L583.8 177.2L581.0 176.6L583.5 175.2L583.2 172.4L585.3 174.3z" />
+      <!-- They said Paganini had a deal with the devil. This is only a shadow, and only while the violin plays. -->
+      <g class="devil" aria-hidden="true">
+        <g class="shade"><path d="M396 258q-12-5-13-18 0-7 5-13-2 14 10 20 6-2 12 0 12-6 10-20 5 6 5 13-1 13-13 18 2 8-2 14l-6 9-6-9q-4-6-2-14z" /><path d="M396 275h16q8 5 9 18l1 36q-3 6-6 12l3 45h-9l-6-38-6 38h-9l3-45-6-20 1-28q1-13 9-18z" />
+          <path class="tail" fill="none" stroke="#1c0b08" stroke-width="3" stroke-linecap="round" d="M394 338q-15 3-12 18 2 9-4 14" /><path d="M372 380l-1-15 13 7z" />
+          <path d="M405 283q3-6 9-4l3 4 14 3-1 4-15-1q-4 5-9 2-4-3-1-8z" /><g class="fiddling"><path fill="none" stroke="#1c0b08" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M395 286l-4 17 21-9" /><path stroke="#1c0b08" stroke-width="1.600" d="M400 301l22-34" /></g></g>
+        <g class="glare" fill="#ff4a2e"><path d="M396 262l7 3-6 2zM412 262l-7 3 6 2z" /></g>
+      </g>
+
+      <g class="touch" id="cat" data-thing="cat" role="button" tabindex="0" aria-label="The cat">
+        <path fill="transparent" d="M96 168h116v170H96z" />
+        <g class="face">
+          <g class="eyes"><g fill="url(#iris)" stroke="#3a2112" stroke-width="1.400"><ellipse cx="131.500" cy="211" rx="6.800" ry="6.200" /><ellipse cx="158.500" cy="211" rx="6.800" ry="6.200" /></g>
+            <g class="pupils" fill="#140d0a"><ellipse cx="131.500" cy="211" rx="2.700" ry="5" /><ellipse cx="158.500" cy="211" rx="2.700" ry="5" /></g><g fill="#fff" opacity=".85"><circle cx="134" cy="208.500" r="1.300" /><circle cx="161" cy="208.500" r="1.300" /></g></g>
+          <path class="happy" fill="none" stroke="#3a2112" stroke-width="2.600" stroke-linecap="round" d="M124.500 212q7-7 14 0M151.500 212q7-7 14 0" />
+          <path fill="#c0705f" d="M141 222.500q4-1.500 8 0l-4 4z" /><ellipse class="open" cx="145" cy="232.500" rx="4" ry="4.600" fill="#5a1f22" stroke="#6b3a22" stroke-width="1" /><path class="shut" fill="none" stroke="#6b3a22" stroke-width="1.400" stroke-linecap="round" d="M145 226.500v2q-3 4-6.500 2.500M145 228.500q3 4 6.500 2.500" />
+          <path stroke="#fff3e0" stroke-opacity=".75" stroke-width=".800" d="M130 227l-22-3M130 230l-21 4M160 227l22-3M160 230l21 4" />
+        </g>
+        <g class="meow words" aria-hidden="true"><text x="176" y="208" font-size="21">meow</text></g>
+        <g class="dreaming" fill="none" stroke="#3a2112" stroke-width="2.200" stroke-linecap="round"><path d="M95 264q6 4.500 12 0M118 264q6 4.500 12 0" /><path fill="#c0705f" stroke="none" d="M109.500 271.500q3.500-1.300 7 0l-3.500 3.400z" /></g>
+        <g class="zzz words" aria-hidden="true"><text x="140" y="238" font-size="17">z</text><text x="152" y="222" font-size="23">z</text><text x="167" y="203" font-size="30">Z</text></g>
+        <g class="prr words" aria-hidden="true"><text x="184" y="216" font-size="17">prr</text><text x="198" y="188" font-size="21">prrr</text></g>
+      </g>
+
+      <g class="touch" id="violin" data-thing="violin" role="button" tabindex="0" aria-label="The violin">
+        <path fill="transparent" d="M392 14h198v156H392z" />
+        <g transform="translate(486 92) rotate(64)"><path class="strings" stroke="#efe3cc" stroke-opacity=".8" stroke-width=".600" d="M-2.700-58L-4.500 43M-.900-58L-1.500 43M.900-58L1.500 43M2.700-58L4.500 43" /><g class="bow"><path fill="none" stroke="#5a2f1d" stroke-width="3.500" stroke-linecap="round" d="M-46-82q-5 80 0 160" /><path stroke="#efe3cc" stroke-width="1.600" d="M-42-80V74" /><path fill="#1d1a1d" d="M-47 62h7v13h-7z" /></g></g>
+      </g>
+      <g class="notes" aria-hidden="true"><text x="470" y="70">♪</text><text x="520" y="52">♫</text><text x="446" y="96">♩</text><text x="548" y="80">♪</text></g>
+      <path class="touch" fill="transparent" d="M424 180h124v200H424z" data-thing="lamp" role="button" tabindex="0" aria-label="The lamp" />
+      <g class="touch" data-thing="laptop" role="button" tabindex="0" aria-label="The laptop">
+        <path fill="transparent" d="M196 314h184v128H196z" />
+        <g stroke-width="4" stroke-linecap="round"><path stroke="#8fb0ae" d="M220 335h34M232 347h58M232 359h30" /><path stroke="#f2dc9a" d="M262 335h44M270 359h52" /><path stroke="#c98a6c" d="M298 347h24M220 371h16" /></g>
+        <path class="cursor" fill="#e9ece6" d="M220 380h7v10h-7z" />
+      </g>
+      <g class="touch" data-thing="mug" role="button" tabindex="0" aria-label="The mug">
+        <path fill="transparent" d="M72 330h92v108H72z" />
+        <g class="steam" fill="none" stroke="var(--steam)" stroke-width="3" stroke-linecap="round"><path d="M100 366c-7-9 7-15 0-26" /><path d="M118 362c-7-9 7-15 0-26" /></g>
+        <!-- The coffee: its surface inside the mug, and a glass strip on the front that shows the level. -->
+        <g class="cup">
+          <g clip-path="url(#mouth)"><path fill="url(#inside)" d="M84 362h48v18H84z" /><ellipse class="stain" cx="108" cy="378" rx="13" ry="3" fill="none" stroke="#4a2c1a" stroke-width="1.200" />
+            <g class="surface"><ellipse cx="108" cy="371.500" rx="21.500" ry="6.600" fill="#2a140a" stroke="#8a5530" stroke-width="1.100" /><path fill="none" stroke="#c78a55" stroke-opacity=".7" stroke-width="1.200" stroke-linecap="round" d="M95 369q6-2.600 13-2.700" /></g></g>
+          <rect x="103.500" y="387" width="10" height="36" rx="5" fill="#33271f" />
+          <g clip-path="url(#strip)"><g class="level"><path fill="#6d3a1b" d="M103 389h11v36h-11z" /><path fill="#d79a62" d="M103 389h11v2.400h-11z" /></g></g>
+          <rect x="103.500" y="387" width="10" height="36" rx="5" fill="none" stroke="#efe2cb" stroke-width="1.300" /><path stroke="#fff" stroke-opacity=".55" stroke-width="1.300" stroke-linecap="round" d="M106.300 392v13" />
+        </g>
+        <path class="stream" stroke="#8a4d26" stroke-width="3" stroke-linecap="round" d="M109.500 325V373" />
+        <g class="jug"><path fill="none" stroke="#5d646d" stroke-width="4" d="M149 316q13 0 12 10-1 9-13 9" /><path fill="#9aa3ad" stroke="#4d545d" stroke-width="1.200" stroke-linejoin="round" d="M112 312l10-2h28l-2 30q-13 5-25 0l-2-19z" /><path stroke="#dfe6ec" stroke-width="2" stroke-linecap="round" d="M128 317l1 18" /></g>
+      </g>
+    </svg>
+  </div>
+  <p id="roomSays" aria-live="polite">Come in. You can touch things.</p>
+</div>
+
+<script>
+  import '../scripts/room.js';
+  import '../scripts/glass.js';
+</script>
+
+<style>
+  #room { scroll-margin-top: 24px; }
+  /* Above the rain, because it is indoors. */
+  .stage { contain: layout paint; position: relative; z-index: 6; aspect-ratio: 600 / 470; border-radius: 18px; overflow: hidden; }
+  .stage > * { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+  .view { background: 0 0 / 100% 100%; pointer-events: none; }
+  .lit { background-image: url(../assets/room-night.webp); }
+  /* The room with its lamp off is only fetched once you reach for something. */
+  .near .unlit { background-image: url(../assets/room-night-off.webp); }
+  :global([data-theme=light]) .lit { background-image: url(../assets/room-dusk.webp); }
+  :global([data-theme=light]) .near .unlit { background-image: url(../assets/room-dusk-off.webp); }
+  /* One strip holds the cat sitting, its tail, and the cat asleep. */
+  .stage > .fur { left: 11.7%; top: 34.738%; width: 30%; height: 38.314%; pointer-events: none; transform-origin: 42% 58%; }
+  .fur { background: url(../assets/cat-night.webp) var(--at) 0 / 300% 100%; }
+  .fur i { position: absolute; inset: 0; background: var(--at) 0 / 300% 100%; }
+  .near .fur i { background-image: url(../assets/cat-night-off.webp); }
+  :global([data-theme=light]) .fur { background-image: url(../assets/cat-dusk.webp); }
+  :global([data-theme=light]) .near .fur i { background-image: url(../assets/cat-dusk-off.webp); }
+  .sitting { --at: 0%; } .hanging { --at: 50%; } .sleeping { --at: 100%; }
+  .unlit, .fur i { opacity: 0; transition: opacity .25s; }
+  .off .unlit, .off .fur i { opacity: 1; }
+  .things > g { transition: filter .25s; }
+  .off .face, .off .dreaming, .off .bow, .off .strings, .off .jug { filter: brightness(.5); }
+  #cat { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .touch { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .touch:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  #roomSays { margin-top: 14px; min-height: 3.1em; font: 600 15.5px/1.55 var(--font); color: var(--room-says); }
+  .by-dusk, :global([data-theme=light]) .by-night { display: none; }
+  :global([data-theme=light]) .by-dusk { display: inline; }
+  .stage > .glass { left: 11%; top: 8.936%; width: 46.334%; height: 51.915%; pointer-events: none; }
+  .extra, .steam { transition: opacity .6s; }
+  .extra { opacity: 0; }
+  .few { opacity: var(--stars); }
+  .off .extra { opacity: var(--stars); }
+  [data-sips="1"] .steam { opacity: .6; }
+  [data-sips="2"] .steam { opacity: .25; }
+  [data-sips="3"] .steam { opacity: 0; }
+  .off .cup { filter: brightness(.38) saturate(.5); }
+  .surface { transform: translateY(1px); }
+  .surface, .level { transition: transform .9s ease-in-out; }
+  [data-sips="1"] .surface { transform: translateY(3.500px); } [data-sips="1"] .level { transform: translateY(9px); }
+  [data-sips="2"] .surface { transform: translateY(6.500px); } [data-sips="2"] .level { transform: translateY(18px); }
+  [data-sips="3"] .surface { transform: translateY(16px); } [data-sips="3"] .level { transform: translateY(37px); }
+  /* A refill: the jug comes in, tips, pours, and goes. */
+  .jug, .stream { opacity: 0; }
+  .jug { transform-origin: 134px 326px; }
+  .stream { stroke-dasharray: 48 80; stroke-dashoffset: 48; }
+  .pouring .surface, .pouring .level { transition: transform 1.2s linear .55s; }
+  .pouring .jug { animation: tip 2.300s ease-in-out; }
+  .pouring .stream { animation: pour 2.300s linear; }
+  @keyframes tip { 0% { opacity: 0; transform: translate(16px, -8px); } 14% { opacity: 1; transform: none; } 24%, 74% { opacity: 1; transform: rotate(-24deg); } 86% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(16px, -8px); } }
+  @keyframes pour { 0%, 22% { opacity: 0; stroke-dashoffset: 48; } 23% { opacity: 1; stroke-dashoffset: 46; } 30%, 70% { opacity: 1; stroke-dashoffset: 0; } 80% { opacity: 1; stroke-dashoffset: -48; } 81%, 100% { opacity: 0; } }
+
+  /* The cat is awake, purring, or asleep. */
+  .sleeping, .dreaming, .happy, .words, .asleep .face, .purring .eyes { display: none; }
+  .stage:has(.asleep) .sitting, .stage:has(.asleep) .hanging { display: none; }
+  .stage:has(.asleep) .sleeping { display: block; }
+  .open, .meowing .shut, .meowing .prr { display: none !important; }
+  .meowing .open { display: inline !important; }
+  .meowing .meow { display: inline; }
+  .meowing .meow text { animation: drift 1s ease-out both; }
+  .asleep .dreaming, .purring .happy, .asleep .zzz, .purring .prr { display: inline; }
+  .words { fill: var(--room-words); font: 700 20px var(--font); pointer-events: none; }
+  .words text { opacity: 0; animation: drift 3.6s ease-out infinite; }
+  .words text:nth-child(2) { animation-delay: .7s; }
+  .words text:nth-child(3) { animation-delay: 1.4s; }
+  .prr text { animation-duration: 1.8s; }
+  .purring .face, .stage:has(.purring) .sitting { animation: purr .11s linear infinite alternate; }
+  .stage:has(.purring) .hanging { animation-duration: 2s; }
+  .stage > .sleeping { transform-origin: 45% 67%; animation: breath 3.6s ease-in-out infinite; }
+
+  .eyes { transform-origin: 145px 213px; animation: cat-blink 6s infinite; }
+  .stage > .hanging { transform-origin: 57% 64%; animation: swish 5s ease-in-out infinite; }
+  .steam path { animation: rise 4s steps(24) infinite; }
+  .steam path + path { animation-delay: -2s; }
+  .cursor { animation: cursor 1.2s steps(1) infinite; }
+  #violin.playing .bow { animation: bow 1s ease-in-out infinite; }
+  #cat.pet .face, .stage:has(.pet) .sitting { animation: pet .5s; }
+  #cat .face { transform-origin: 145.800px 267.400px; } /* the same point as the body */
+  /* The moon is higher at midnight than in the evening. */
+  :global([data-theme=light]) .moon { transform: translateY(26px); }
+  .shooting { opacity: 0; }
+  /* Bright head, tail stretching out behind it, and gone. */
+  .wish .shooting { animation: shoot 1s cubic-bezier(.3, .1, .6, 1); }
+  .wish .trail { animation: stretch 1s ease-out; }
+  @keyframes shoot { 0% { opacity: 0; transform: none; } 12% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translateX(170px); } }
+  @keyframes stretch { from { transform: scaleX(.1); } 45%, to { transform: none; } }
+  /* Glow-in-the-dark stars, stuck on the wall. */
+  .stickers { fill: #cdf5a6; opacity: 0; transition: opacity 1.2s; filter: drop-shadow(0 0 3px #b6f08a); pointer-events: none; }
+  .off .stickers { opacity: .75; }
+  /* While the violin plays: notes, a swaying cat, and company. */
+  .notes, .devil { pointer-events: none; }
+  .notes { fill: #ffe3ae; font: 700 26px var(--font); }
+  .notes text { opacity: 0; }
+  .playing ~ .notes text { animation: drift 2.6s ease-out infinite; }
+  .notes text:nth-child(2) { animation-delay: .6s !important; }
+  .notes text:nth-child(3) { animation-delay: 1.2s !important; }
+  .notes text:nth-child(4) { animation-delay: 1.8s !important; }
+  /* Both start together and nothing else may move either one meanwhile, so the face always goes where the head goes. */
+  .stage:has(.playing) .sitting, .stage:has(.playing) #cat .face { animation: cat-sway 1.4s ease-in-out infinite; }
+  .shade, .glare { opacity: 0; transition: opacity 1.4s; }
+  .shade { fill: #1c0b08; filter: blur(1.500px); }
+  .stage:has(.playing) .shade { opacity: .55; }
+  .stage:has(.playing) .fiddling { animation: fiddle .5s ease-in-out infinite alternate; }
+  .stage:has(.playing) .tail { transform-origin: 394px 338px; animation: swish 1.4s ease-in-out infinite; }
+  /* No light, no shadow. Only the eyes. */
+  .off .stage:has(.playing) .shade { opacity: 0; }
+  .off .stage:has(.playing) .glare { opacity: .95; }
+  .glare { transform-origin: 404px 265px; animation: cat-blink 4s infinite; }
+  @keyframes cat-sway { 0%, 100% { rotate: -2deg; } 50% { rotate: 2.500deg; } }
+  @keyframes fiddle { from { transform: translate(-3px, 4px); } to { transform: translate(4px, -5px); } }
+  .away * { animation-play-state: paused !important; }
+  @keyframes bow { 0%, 100% { transform: translate(35px, 75px) rotate(80deg); } 50% { transform: translate(-25px, 85px) rotate(80deg); } }
+  @keyframes cat-blink { 0%, 95%, 100% { transform: none; } 97.500% { transform: scaleY(.08); } }
+  @keyframes swish { 50% { transform: rotate(-9deg); } }
+  @keyframes rise { 0% { opacity: 0; transform: translateY(7px); } 50% { opacity: .55; } 100% { opacity: 0; transform: translateY(-9px); } }
+  @keyframes cursor { 50% { opacity: 0; } }
+  @keyframes drift { 0% { opacity: 0; transform: translate(-5px, 9px); } 25%, 60% { opacity: 1; } 100% { opacity: 0; transform: translate(9px, -17px); } }
+  @keyframes purr { from { transform: translate(-.6px, 0); } to { transform: translate(.6px, -.5px); } }
+  @keyframes breath { 50% { transform: scale(1.008, 1.03); } }
+  @keyframes pet { 40% { transform: scale(1.05, .94); } }
+  @media (prefers-reduced-motion: reduce) { #room * { animation: none !important; } .steam path { opacity: .5; } .words text { opacity: 1; } }
+</style>

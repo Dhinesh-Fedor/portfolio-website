@@ -1,0 +1,78 @@
+---
+// The one place this site happens in. It stays still behind the whole page: the same moon, hills and house.
+// It steps back while there is something to read, and comes forward again at the end (see weather.js).
+import Scenery from './Scenery.astro';
+
+// Stars are placed at build time, so they cost the visitor no JavaScript.
+let seed = 23;
+const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const stars = Array.from({ length: 90 }, () => ({
+  left: (random() * 100).toFixed(1),
+  top: (random() ** 1.3 * 72).toFixed(1),
+  size: (1.3 + random() ** 4 * 2.6).toFixed(1),
+  opacity: (0.2 + random() * 0.6).toFixed(2),
+}));
+---
+<div id="sky">
+  <div class="veil" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true">
+    {stars.map((s) => <i style={`left:${s.left}%;top:${s.top}%;width:${s.size}px;height:${s.size}px;opacity:${s.opacity}`} />)}
+  </div>
+  <div id="sheet" aria-hidden="true"></div>
+  <svg id="bolt" aria-hidden="true"><path class="halo" /><path /></svg>
+  <div class="moon"><canvas id="moon" role="button" tabindex="0" aria-label="The moon in tonight’s phase"></canvas></div>
+  <div class="clouds" aria-hidden="true" data-fade></div>
+  <div class="land" data-fade><Scenery /></div>
+</div>
+<div id="flash" aria-hidden="true"></div>
+<canvas id="rain" width="0" height="0" aria-hidden="true"></canvas>
+
+<style>
+  #sky { position: fixed; inset: 0; z-index: 0; overflow: hidden; contain: strict; background: var(--sky); }
+  /* Dusk is dimmed a little while you read. */
+  #sky::after { content: ""; position: absolute; inset: 0; background: var(--read); opacity: var(--away, 0); pointer-events: none; }
+  #sky > * { position: absolute; inset: 0; pointer-events: none; }
+  #rain { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; opacity: 0; transition: opacity 1.4s; }
+  #rain:global(.on) { opacity: 1; }
+
+  .veil { background: #05080a; opacity: 0; visibility: hidden; transition: opacity 1.6s, visibility 1.6s; }
+  :global(.intro) .veil { opacity: 1; visibility: visible; }
+  .stars { opacity: var(--stars); transition: opacity 1.6s; }
+  :global(.intro) .stars { opacity: 1; }
+  .stars i { position: absolute; border-radius: 50%; background: #eef1fb; }
+  .stars i:nth-child(9n) { animation: twinkle 4.5s ease-in-out infinite; }
+  .stars i:nth-child(18n) { animation-delay: -2s; }
+  @keyframes twinkle { 50% { opacity: .1; } }
+
+  /* Lightning: light behind the mountains, the bolt itself, and the whole page catching it. */
+  #sheet, #bolt, #flash { opacity: 0; }
+  #sky > #sheet { inset: 30% 0 0; background: radial-gradient(55% 60% at 50% 75%, #c3cfffb0, transparent); }
+  #bolt { width: 100%; height: 100%; max-width: none; fill: none; stroke: #fdfcff; stroke-width: 2.6; stroke-linejoin: round; }
+  #bolt[data-kind=far] { stroke-width: 1.4; }
+  .halo { stroke: #8f9cf0; stroke-opacity: .4; stroke-width: 11; }
+  #bolt[data-kind=far] .halo { stroke-width: 6; }
+  #flash { position: fixed; inset: 0; z-index: 5; pointer-events: none; background: #dfe6ff; }
+
+  /* The moon never leaves. While you read it only dims. */
+  #sky > .moon { inset: 11vh var(--gutter) auto 53%; inset: 11svh var(--gutter) auto 53%; display: grid; justify-items: center; opacity: calc(1 - var(--away, 0) * var(--moon-dim));
+    /* In the evening it starts behind the hills and climbs as you go down the page. At midnight it is already up. */
+    transform: translateY(calc((1 - var(--way, 0)) * var(--moon-low))); }
+  #moon { width: min(100%, 54vh, 480px); width: min(100%, 54svh, 480px); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 150px 18px var(--moon-glow); opacity: 0; transition: opacity .8s; pointer-events: auto; cursor: crosshair; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  #moon:global(.ready) { opacity: 1; }
+
+  /* The clear sky clouds over as you leave it, and opens again by the end. */
+  .clouds { height: 64%; background: url(../assets/cloud-night.webp) bottom / cover; transform: translateY(calc((var(--gather, 0) - 1) * 100%)); }
+  :global([data-theme=light]) .clouds { background-image: url(../assets/cloud-dusk.webp); }
+  .land { opacity: calc(1 - var(--away, 0) * var(--land-dim)); }
+  :global(.intro) .land, :global(.intro) .clouds { opacity: 0; }
+
+  /* On a phone it rises from behind the hills, under the words. */
+  @media (max-width: 640px) {
+    #sky > .moon { inset: auto 0 calc(var(--hills) * .4); transform: translate(calc(var(--way, 0) * 14vw), calc(var(--way, 0) * -9svh)); }
+    #moon { width: min(50vw, 24vh); width: min(50vw, 24svh); }
+  }
+  /* A short phone has no empty sky, so the moon stays behind the words. */
+  @media (max-width: 640px) and (max-height: 760px) { #sky > .moon { opacity: .3; } }
+  @media (min-width: 641px) and (max-width: 1100px) { #sky > .moon { inset: 16vh var(--gutter) auto 54%; } }
+  @media (prefers-reduced-motion: reduce) { .stars i { animation: none; } }
+</style>

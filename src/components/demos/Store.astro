@@ -20,10 +20,11 @@
 <style>
   .row { display: flex; gap: 10px; }
   .row button { flex: none; }
-  .reply { margin: 12px 0 !important; color: var(--lamp); overflow-wrap: anywhere; }
+  .reply { margin: 12px 0 !important; color: var(--accent); overflow-wrap: anywhere; }
   .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+  @media (max-width: 480px) { .cols { grid-template-columns: minmax(0, 1fr); } .cols > div { min-height: 0 !important; } }
   .cols > div { background: var(--night); border-radius: 8px; padding: 12px 14px; min-height: 158px; }
-  h4 { margin: 0 0 6px; font-size: 14px; font-weight: 500; color: var(--soft); }
-  .cols :global(li) { font: 14px/1.7 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+  h4 { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--soft); }
+  .cols :global(li) { font: 14px/1.7 var(--font); overflow-wrap: anywhere; padding-left: 1.2em; text-indent: -1.2em; }
   .down .mem { opacity: .4; }
 </style>

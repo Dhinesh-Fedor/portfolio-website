@@ -1,0 +1,54 @@
+---
+// The mountains, forest, meadow and house are pictures drawn by tools/place.c, one for each theme.
+// What moves, or can be pressed, is laid over them here.
+---
+<div class="hills">
+  <div class="place">
+    <div class="lamps"></div>
+    <svg viewBox="0 0 1440 340" role="group" aria-label="A small house in a meadow, with pine forest and mountains behind it">
+      <defs><radialGradient id="puff"><stop stop-color="var(--smoke)" stop-opacity=".8" /><stop offset="1" stop-color="var(--smoke)" stop-opacity="0" /></radialGradient></defs>
+      <g class="birds" fill="none" stroke="var(--sky-text)" stroke-width="1.600" stroke-linecap="round"><path d="M560 44q6-7 11 0q5-7 11 0M600 28q5-6 9 0q4-6 9 0M611 58q4-5 7 0q3-5 7 0" /></g>
+      <a href="#room" class="house" aria-label="Come in">
+        <path fill="transparent" d="M612 160h200v140H612zM836 262h108v68H836z" />
+        <g class="smoke" fill="url(#puff)"><circle cx="657" cy="166" r="9" /><circle cx="657" cy="166" r="11" /><circle cx="657" cy="166" r="10" /></g>
+        <text x="881" y="286.500" text-anchor="middle" fill="var(--sign-ink)">Come in</text>
+      </a>
+    <!-- Only comes out once the rain has gone. -->
+    <g class="cat" transform="translate(1012 303) scale(.72)" fill="var(--cat)">
+      <path d="M-15 0c-4-20 2-33 13-34 12 1 17 15 13 34z" /><path d="M-13-31l-1-19 8 6h9l8-6-1 19c-5 9-18 9-23 0z" />
+      <path fill="none" stroke="var(--cat)" stroke-width="5" stroke-linecap="round" d="M10-3c15 2 18-8 13-17" />
+    </g>
+    </svg>
+  </div>
+</div>
+
+<style>
+  .hills { position: absolute; bottom: 0; left: 0; width: 100%; height: var(--hills); }
+  /* Always the shape of the picture: as wide as the screen or as tall as the hills, whichever is more. */
+  .place { position: absolute; bottom: 0; left: 50%; width: max(100%, var(--hills) * 1440 / 340); aspect-ratio: 1440 / 340; transform: translateX(-50%); background: url(../assets/land-night.webp) 0 0 / 100% 100%; }
+  .lamps { position: absolute; left: 32.625%; top: 43.563%; width: 37.5%; height: 56.437%; background: url(../assets/lamps-night.webp) 0 0 / 100% 100%; transition: opacity .6s; }
+  :global([data-theme=light]) .place { background-image: url(../assets/land-dusk.webp); }
+  :global([data-theme=light]) .lamps { background-image: url(../assets/lamps-dusk.webp); }
+  :global(.lights-out) .lamps { opacity: 0; }
+  /* Phones get only the middle of the picture. */
+  @media (max-width: 620px) {
+    .place { background: url(../assets/land-night-phone.webp) center / 60% 100% no-repeat; }
+    :global([data-theme=light]) .place { background-image: url(../assets/land-dusk-phone.webp); }
+  }
+  svg { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; }
+  .birds { opacity: calc(var(--day) * .65); }
+  @media (max-width: 820px) { .birds { display: none; } }
+  a { cursor: pointer; outline: none; pointer-events: auto; }
+  .cat { opacity: 0; transition: opacity 1.6s; }
+  :global(.cleared) .cat { opacity: 1; }
+  a:focus-visible { outline: 3px solid var(--accent); }
+  a:hover text { text-decoration: underline; text-underline-offset: 3px; }
+  /* No words behind the words you are reading. */
+  text { opacity: calc(1 - var(--away, 0)); }
+  text { font: 700 15px var(--font); }
+  .smoke circle { opacity: 0; transform-box: fill-box; transform-origin: center; animation: smoke 7s linear infinite; }
+  .smoke circle:nth-child(2) { animation-delay: -2.3s; }
+  .smoke circle:nth-child(3) { animation-delay: -4.6s; }
+  @keyframes smoke { 0% { opacity: 0; transform: none; } 20% { opacity: .45; } 100% { opacity: 0; transform: translate(26px, -64px) scale(1.9); } }
+  @media (prefers-reduced-motion: reduce) { .smoke circle { animation: none; } }
+</style>

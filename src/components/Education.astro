@@ -1,0 +1,48 @@
+---
+import { education, paper } from '../data/profile.js';
+---
+<section id="education" class="band">
+  <div class="wrap">
+    <h2>What I studied, and what came of it</h2>
+    <ol>
+      {education.map((e) => (
+        <li>
+          <p class="when">{e.when}</p>
+          <div>
+            <h3>{e.place}</h3>
+            <p>{e.what}</p>
+            {e.more && <p class="more">{e.more}</p>}
+          </div>
+          <p class="score"><b>{e.score}</b> {e.scale}</p>
+        </li>
+      ))}
+      <li>
+        <p class="when">{paper.when}</p>
+        <div>
+          <h3>{paper.title}</h3>
+          <p>{paper.where}</p>
+          <p class="more">{paper.more}</p>
+          <a class="tap" href={paper.href}>Read the paper</a>
+        </div>
+        <p class="score"><b class="role">{paper.role}</b></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  ol { margin-top: 24px; border-top: 1px solid var(--line); }
+  li { display: grid; grid-template-columns: 13em minmax(0, 1fr) 8em; gap: 6px 32px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .when, .more { color: var(--soft); }
+  h3 + p { margin-top: 6px; }
+  .more { margin-top: 6px; font-size: 14.5px; }
+  .score { text-align: right; color: var(--soft); }
+  b { display: block; font-size: 26px; line-height: 1.2; color: var(--accent); }
+  .role { font-size: 17px; }
+  a { text-decoration-color: var(--accent); }
+  @media (max-width: 820px) {
+    li { grid-template-columns: minmax(0, 1fr); }
+    .score { text-align: left; }
+    b { display: inline; font-size: 21px; }
+  }
+</style>

@@ -1,9 +1,13 @@
 export const site = {
   title: 'Fedoraa',
-  name: 'Dhinesh Kumar',
+  tab: 'Fedoraa · Dhinesh Kumar M',
+  name: 'Fedoraa',
+  intro:
+    'or Dhinesh Kumar M on paper, from Tamil Nadu, India. I study computer science at VIT Chennai. I like building the things we usually just use, to see how they work. So far that’s a program loader, a database and a file-sharing cache, in C, C++ and Go. I also ran an experiment, timing different ways two programs can talk to each other.',
   description:
-    'Dhinesh Kumar: computer science student working towards systems engineering, and a collector of open questions.',
+    'Fedoraa (Dhinesh Kumar M), from Vellore, Tamil Nadu, India: computer science student at VIT Chennai working towards systems engineering.',
   email: 'dhineshkumar.m.work@gmail.com',
+  resume: 'Dhinesh-Kumar-M-Resume.pdf', // in public/
   links: [
     { label: 'GitHub', href: 'https://github.com/Dhinesh-Fedor' },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/dhinesh-fedor' },

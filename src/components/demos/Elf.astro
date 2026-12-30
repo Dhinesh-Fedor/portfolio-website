@@ -18,11 +18,11 @@ const blocks = [
 <script>import '../../scripts/elf.js';</script>
 
 <style>
-  li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding: 11px 16px; background: #2f464e; border-radius: 4px; transition: opacity .3s, transform .3s; }
+  li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding: 11px 16px; background: var(--block); border-radius: 4px; transition: opacity .3s, transform .3s; }
   li + li { margin-top: 4px; }
   li:first-child { margin-bottom: 26px; }
   li.off { opacity: .16; transform: translateX(-10px); }
-  #elf[data-step="5"] .code { background: var(--lamp); color: var(--night); }
-  .say { min-height: 3.2em; margin: 16px 0 12px !important; }
+  #elf[data-step="5"] .code { background: var(--fill); color: var(--on-fill); }
+  .say { min-height: 3.2em; margin: 12px 0 10px !important; }
   @media (prefers-reduced-motion: reduce) { li { transition: none; } }
 </style>

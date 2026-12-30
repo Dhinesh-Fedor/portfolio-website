@@ -1,56 +1,57 @@
 ---
-import { record, skills, learning, hobbies } from '../data/profile.js';
+import { hackathon, skills, learning } from '../data/profile.js';
+import HobbyPicker from './HobbyPicker.astro';
 ---
-<section class="halves">
+<section class="halves record">
   <div class="dark">
     <div class="inner">
       <h2>On paper</h2>
-      {record.map((r) => (
-        <div class="item">
-          <h3>{r.title}</h3>
-          <p>{r.text}</p>
-          {r.link && <a class="tap" href={r.link.href}>{r.link.label}</a>}
-        </div>
-      ))}
+      <p class="lead">What I can show so far.</p>
       <div class="item">
         <h3>What I work with</h3>
         <dl>{skills.map((s) => <div><dt>{s.label}</dt><dd>{s.text}</dd></div>)}</dl>
+      </div>
+      <div class="item">
+        <h3>{hackathon.title}</h3>
+        <p>{hackathon.text}</p>
       </div>
     </div>
   </div>
   <div class="lit">
     <div class="inner">
       <h2>Off paper</h2>
+      <p class="lead">What I’m still working out.</p>
       <div class="item">
         <h3>Looking for a hobby</h3>
-        <p>I don’t really have one yet. These are the ones I’m curious about.</p>
-        <ul>{hobbies.map((h) => <li>{h}</li>)}</ul>
+        <p>So far I only listen. The violin comes first, after college, once I have a job. These interest me too.</p>
+        <HobbyPicker />
       </div>
       <div class="item">
         <h3>Still learning</h3>
-        <p>I want to get below the programs and into the system itself. I haven’t mastered any of these, which is why they’re on this side.</p>
+        <p>I want to go below the programs, into the system itself.</p>
         <ul>{learning.map((l) => <li>{l}</li>)}</ul>
-      </div>
-      <div class="item">
-        <h3>Why Fedoraa</h3>
-        <p>Fedora is the Russian form of the Greek name Theodora, “gift of God”. I love the name. The extra a is mine.</p>
-      </div>
-      <div class="item">
-        <h3>Boring, maybe</h3>
-        <p>That’s what I sometimes call myself. I think I’m just still finding out what I like.</p>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .item { margin-top: 44px; }
-  h3 { font-size: 27px; }
+  /* Both sides share the same rows, so each pair of headings lines up.
+     Items of similar height sit across from each other. */
+  @media (min-width: 821px) {
+    .record { grid-template-rows: repeat(4, auto); }
+    .dark, .lit, .inner { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+    .inner { width: 100%; }
+  }
+  .item { margin-top: 22px; }
+  .item + .item { margin-top: 24px; }
+  .dark, .lit { padding-block: var(--space) 24px; }
+  h3 { font-size: 19px; }
   p { margin-top: 10px; }
-  a { text-decoration-color: var(--lamp); }
+  .dark .lead { color: var(--soft); }
   .lit p { color: var(--pale-soft); }
   ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  li { padding: 7px 15px; border: 1px solid #8fa5a6; border-radius: 20px; font-size: 16px; }
-  dl div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  li { padding: 7px 15px; border: 1px solid var(--pale-edge); border-radius: 20px; font-size: 14.5px; }
+  dl div { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); }
   dt { color: var(--soft); }
 </style>

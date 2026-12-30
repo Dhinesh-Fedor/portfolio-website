@@ -25,12 +25,12 @@ const best = lanes[0].rate;
 
 <style>
   li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; font-size: 15px; margin-bottom: 14px; }
-  b { font-weight: 500; font-variant-numeric: tabular-nums; }
-  .lane { grid-column: 1 / -1; position: relative; height: 14px; border-radius: 7px; background: #0b1215; overflow: hidden; }
-  .lane i { position: absolute; inset: 0 auto 0 0; background: #4d6870; }
-  li:first-child .lane i { background: #8d8564; }
+  b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .lane { grid-column: 1 / -1; position: relative; height: 14px; border-radius: 7px; background: var(--night); overflow: hidden; }
+  .lane i { position: absolute; inset: 0 auto 0 0; background: var(--bar); }
+  li:first-child .lane i { background: var(--bar-best); }
   /* em is as wide as the lane minus the dot, so moving it 100% crosses the lane */
   em { position: absolute; left: 0; top: 2px; width: calc(100% - 14px); }
-  s { display: block; margin-left: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--lamp); }
+  s { display: block; margin-left: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
   button { margin-top: 6px; }
 </style>

@@ -1,59 +1,91 @@
-@font-face { font-family: Newsreader; src: url(/fonts/newsreader.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
-@font-face { font-family: "Hanken Grotesk"; src: url(/fonts/hanken-grotesk.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url(/fonts/plex-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url(/fonts/plex-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
-  --night: #0b1215;
-  --deep: #131f24;
-  --slate: #1b2b32;
-  --line: #3f5860;
-  --ink: #e9ece6;
-  --soft: #b3c2c3;
-  --lamp: #f2dc9a;
-  --pale: #dce5e1;
-  --pale-ink: #14232a;
-  --pale-soft: #40555c;
-  --serif: Newsreader, Georgia, "Times New Roman", serif;
-  --sans: "Hanken Grotesk", system-ui, sans-serif;
+  --font: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   --gutter: max(5vw, 20px);
-  --space: clamp(64px, 9vw, 136px);
+  --hills: clamp(250px, 23.6vw, 460px); --hills: clamp(250px, max(23.6vw, 30svh), 460px);
+  --space: clamp(32px, 3.2vw, 48px);
 }
 
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--deep); color: var(--ink); color-scheme: dark; font: 17px/1.6 var(--sans); overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: 56px; -webkit-text-size-adjust: 100%; }
+/* Everything you read lies over the one sky. */
+header, main, footer { position: relative; }
+header, footer { pointer-events: none; }
+header :is(a, button, input, label, p, h1, dl), footer :is(a, button, p, h2, summary) { pointer-events: auto; }
+body { margin: 0; background: var(--deep); color: var(--ink); font: 600 15.5px/1.65 var(--font); overflow-x: clip; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 350; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
-h2 { font-size: clamp(36px, 5vw, 62px); }
-h3 { font-size: clamp(27px, 2.7vw, 38px); line-height: 1.14; }
+p { text-wrap: pretty; }
+b { font-weight: 700; }
+h1, h2, h3 { font-family: var(--font); font-weight: 600; line-height: 1.15; letter-spacing: -.045em; text-wrap: balance; }
+h2 { font-size: clamp(25px, 3vw, 40px); }
+h3 { font-size: clamp(19px, 1.65vw, 24px); line-height: 1.3; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .3em; }
 canvas, svg { display: block; max-width: 100%; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
 
-.band { padding: var(--space) var(--gutter); }
+/* Just tall enough that the next part is still out of sight when you land on this one (see LINE in arrive.js). */
+main section { min-height: 62vh; min-height: 62svh; }
+.band { display: grid; align-content: center; padding: var(--space) var(--gutter) 28px; }
+.band > .wrap { width: 100%; }
+.record { align-content: start; }
 .wrap { max-width: calc(1200px + 2 * var(--gutter)); margin-inline: auto; }
+/* The first and the last screen: words on the left, the moon on the right, the house below. */
+.first { width: 100%; max-width: calc(1200px + 4 * var(--gutter)); padding: 16px var(--gutter) calc(var(--hills) * .62); }
+.half { position: relative; width: 50%; }
+@media (max-width: 640px) { .half { width: 100%; } .first { padding-bottom: calc(var(--hills) * .95); } }
+.go { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 23px; background: var(--fill); color: var(--on-fill); font-size: 15px; line-height: 1; text-decoration: none; }
+.go:hover { text-decoration: underline; }
 .tap { display: inline-flex; align-items: center; min-height: 44px; }
 
-button, .field { font: 500 16px/1 var(--sans); min-height: 46px; border-radius: 23px; border: 1px solid #8ea3a7; color: var(--ink); }
-button { padding: 0 20px; background: #0b121599; cursor: pointer; touch-action: manipulation; }
-button:hover:not(:disabled) { border-color: var(--lamp); color: var(--lamp); }
+button, .field { font: 600 15px/1 var(--font); min-height: 46px; border-radius: 23px; border: 1px solid var(--edge); color: var(--ink); }
+button { padding: 0 20px; background: var(--button); cursor: pointer; touch-action: manipulation; }
+button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
 button:disabled { opacity: .5; cursor: default; }
-button[aria-pressed=true], button[aria-expanded=true] { background: var(--lamp); border-color: var(--lamp); color: var(--night); }
+button[aria-pressed=true], button[aria-expanded=true], button[aria-pressed=true]:hover:not(:disabled), button[aria-expanded=true]:hover:not(:disabled) { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
 .field { width: 100%; padding: 0 18px; background: var(--night); }
 
-/* The dark half and the lit half, used wherever both sides of a thing are shown. */
+/* The cool half and the warm half, used wherever both sides of a thing are shown. */
 .halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .dark, .lit { padding: var(--space) var(--gutter); }
-.dark { background: var(--slate); }
-.lit { background: var(--pale); color: var(--pale-ink); color-scheme: light; }
+.lit { color: var(--pale-ink); border-left: 1px solid var(--line); }
+.lit button { color: var(--pale-ink); border-color: var(--pale-soft); background: none; }
+.lit button:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
 .inner { max-width: 600px; }
 .dark > .inner { margin-left: auto; }
 @media (max-width: 820px) {
   .halves { grid-template-columns: minmax(0, 1fr); }
   .inner { max-width: none; }
+  .lit { border: 0; }
+  .lit > .inner { padding-left: 18px; border-left: 2px solid var(--line); }
 }
 
-.skip { position: absolute; left: -999px; z-index: 9; background: var(--lamp); color: var(--night); padding: 12px 18px; }
+/* What the cloud and the moon say when you switch them. */
+.says { width: max-content; max-width: min(250px, calc(100vw - 110px)); padding: 8px 14px; border-radius: 16px; background: #f1ede4; color: #1c2230; font: 600 14px/1.4 var(--font); pointer-events: none; opacity: 0; transform: translateX(8px); transition: opacity .25s, transform .25s; }
+.says.on { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .says { transition: none; } }
+
+.skip { position: absolute; left: -999px; z-index: 9; background: var(--fill); color: var(--on-fill); padding: 12px 18px; }
 .skip:focus { left: 12px; top: 12px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Landing on a section (see arrive.js). */
+.waiting { opacity: 0; }
+main section, #contact { transition: opacity .35s; }
+.later { opacity: 0; }
+.resting, .resting * { animation-play-state: paused !important; }
+h2 .w { display: inline-block; }
+h2 .w i { position: relative; font-style: normal; color: transparent; }
+h2 .w i.on { color: inherit; }
+h2 .w i.at::after { content: ""; position: absolute; left: calc(100% + .1em); top: .1em; width: .54em; height: 1em; background: var(--accent); }
+
+/* Everything that is dark during the opening and then arrives. */
+[data-fade] { transition: opacity 1.2s; }
+[data-fade=late] { transition-delay: .5s; }
+.intro [data-fade] { opacity: 0; transition-delay: 0s; }
+/* What you can’t see, you can’t press: a click to begin must not land on a hidden button. */
+.intro [data-fade], .intro [data-fade] * { pointer-events: none !important; }
+.intro, .intro body { background: #05080a; }
