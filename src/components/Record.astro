@@ -2,9 +2,9 @@
 import { hackathon, skills, learning } from '../data/profile.js';
 import HobbyPicker from './HobbyPicker.astro';
 ---
-<section class="halves record">
-  <div class="dark">
-    <div class="inner">
+<section id="skills" class="band record">
+  <div class="wrap">
+    <div class="side"><div class="leaf" data-tab="Skills">
       <h2>On paper</h2>
       <p class="lead">What I can show so far.</p>
       <div class="item">
@@ -15,10 +15,8 @@ import HobbyPicker from './HobbyPicker.astro';
         <h3>{hackathon.title}</h3>
         <p>{hackathon.text}</p>
       </div>
-    </div>
-  </div>
-  <div class="lit">
-    <div class="inner">
+    </div></div>
+    <div class="side"><div class="leaf" data-tab="Off paper">
       <h2>Off paper</h2>
       <p class="lead">What I’m still working out.</p>
       <div class="item">
@@ -26,32 +24,30 @@ import HobbyPicker from './HobbyPicker.astro';
         <p>So far I only listen. The violin comes first, after college, once I have a job. These interest me too.</p>
         <HobbyPicker />
       </div>
+    </div><div class="leaf" data-tab="Off paper">
       <div class="item">
         <h3>Still learning</h3>
         <p>I want to go below the programs, into the system itself.</p>
         <ul>{learning.map((l) => <li>{l}</li>)}</ul>
       </div>
-    </div>
+    </div></div>
   </div>
 </section>
 
 <style>
   /* Both sides share the same rows, so each pair of headings lines up.
      Items of similar height sit across from each other. */
-  @media (min-width: 821px) {
-    .record { grid-template-rows: repeat(4, auto); }
-    .dark, .lit, .inner { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
-    .inner { width: 100%; }
-  }
-  .item { margin-top: 22px; }
-  .item + .item { margin-top: 24px; }
-  .dark, .lit { padding-block: var(--space) 24px; }
-  h3 { font-size: 19px; }
-  p { margin-top: 10px; }
-  .dark .lead { color: var(--soft); }
-  .lit p { color: var(--pale-soft); }
+  .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--cols); align-content: start; }
+  .side { position: relative; display: grid; grid-row: span 4; grid-template-rows: subgrid; align-content: start; }
+  .side + .side::before { content: ""; position: absolute; inset: 0 auto 0 calc(var(--cols) / -2); border-left: 1px solid var(--line); }
+  .item { margin-top: var(--under); }
+  .lead { margin-top: 12px; color: var(--soft); }
+  .item p { margin-top: 7px; }
   ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   li { padding: 7px 15px; border: 1px solid var(--pale-edge); border-radius: 20px; font-size: 14.5px; }
   dl div { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); }
   dt { color: var(--soft); }
+  @media (max-width: 820px) { .side + .side::before { display: none; } .item { margin-top: 14px; } dl div { padding: 6px 0; gap: 10px; } .lead { margin-top: 6px; } li { font-size: 14px; } }
+  /* A short phone: both lists of Off paper fit without the words getting small. */
+  @media (max-width: 820px) and (max-height: 760px) { .side + .side .item { margin-top: 8px; } .side + .side .lead { display: none; } .item p { margin-top: 3px; } ul { gap: 6px; margin-top: 8px; } li { padding: 3px 11px; font-size: 13.5px; } }
 </style>

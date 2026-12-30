@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Sky from './Sky.astro';
+import Hero from './Hero.astro';
+import About from './About.astro';
+import Education from './Education.astro';
+import Pairs from './Pairs.astro';
+import Record from './Record.astro';
+import Contact from './Contact.astro';
+import Signs from './Signs.astro';
+import Projects from './Projects.astro';
+import Company from './Company.astro';
+
+// Every page is this one place. A project's own address opens with you already inside its window.
+const { open } = Astro.props;
+---
+<Base open={open}>
+  <Sky />
+  <Company />
+  <div id="deck" class="deck">
+  <Hero />
+  <main id="main" data-fade>
+    <About />
+    <Education />
+    <div>
+      <Pairs />
+      <Record />
+    </div>
+  </main>
+  <div data-fade>
+    <Contact />
+  </div>
+  </div>
+  <Projects />
+  <Signs />
+  <script>import '../scripts/arrive.js';</script>
+</Base>

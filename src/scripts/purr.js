@@ -24,7 +24,7 @@ export const purr = () => {
   if (navigator.userActivation?.hasBeenActive === false) return;
   clearTimeout(closing);
   if (!ctx) load();
-  ctx.resume();
+  ctx.resume().catch(() => {});
   gain.gain.setTargetAtTime(0.8, ctx.currentTime, 0.15);
 };
 

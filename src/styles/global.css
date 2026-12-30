@@ -1,86 +1,132 @@
-@font-face { font-family: "IBM Plex Mono"; src: url(/fonts/plex-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "IBM Plex Mono"; src: url(/fonts/plex-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url(/fonts/newsreader.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url(/fonts/hanken-grotesk.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
-  --font: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font: "Hanken Grotesk", system-ui, sans-serif; /* for reading */
+  --title: "Newsreader", Georgia, serif; /* for headings */
   --gutter: max(5vw, 20px);
   --hills: clamp(250px, 23.6vw, 460px); --hills: clamp(250px, max(23.6vw, 30svh), 460px);
-  --space: clamp(32px, 3.2vw, 48px);
+  --cols: clamp(40px, 6vw, 96px); /* between two columns, everywhere */
+  --under: 20px; /* below a section's heading, everywhere */
+  --pad: clamp(18px, 2.6vw, 44px); /* inside a card */
+  --side: 92px; --above: 80px; --below: 20px; /* around it: room for the signs, and for the menu */
+  --space: clamp(26px, 2.3vw, 34px);
+  --w: min(100vw - 2 * var(--side), 1200px + 2 * var(--gutter)); /* how wide a card is */
+  --edge-x: max(4px, (100vw - var(--w)) / 2 - 104px); /* the signs stand just beside it, however wide the screen */
 }
 
+/* How far you are from the sky, and along the way. Not inherited: only the things that are told change. */
+@property --away { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --way { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --gather { syntax: "<number>"; inherits: false; initial-value: 0; }
+
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 56px; -webkit-text-size-adjust: 100%; }
+html { overflow: hidden; -webkit-text-size-adjust: 100%; }
 /* Everything you read lies over the one sky. */
 header, main, footer { position: relative; }
-header, footer { pointer-events: none; }
+header, main, footer { pointer-events: none; }
+main section { pointer-events: auto; }
 header :is(a, button, input, label, p, h1, dl), footer :is(a, button, p, h2, summary) { pointer-events: auto; }
-body { margin: 0; background: var(--deep); color: var(--ink); font: 600 15.5px/1.65 var(--font); overflow-x: clip; }
+body { margin: 0; height: 100%; overflow: hidden; background: var(--deep); color: var(--ink); font: 450 17px/1.6 var(--font); }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 p { text-wrap: pretty; }
 b { font-weight: 700; }
-h1, h2, h3 { font-family: var(--font); font-weight: 600; line-height: 1.15; letter-spacing: -.045em; text-wrap: balance; }
-h2 { font-size: clamp(25px, 3vw, 40px); }
-h3 { font-size: clamp(19px, 1.65vw, 24px); line-height: 1.3; }
+h1, h2, h3 { font-family: var(--title); font-weight: 500; line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font-size: clamp(31px, 3.6vw, 50px); }
+h3 { font-size: clamp(21px, 1.8vw, 26px); line-height: 1.3; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .3em; }
 canvas, svg { display: block; max-width: 100%; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
 
-/* Just tall enough that the next part is still out of sight when you land on this one (see LINE in arrive.js). */
-main section { min-height: 62vh; min-height: 62svh; }
-.band { display: grid; align-content: center; padding: var(--space) var(--gutter) 28px; }
-.band > .wrap { width: 100%; }
-.record { align-content: start; }
+/* One rule for the whole page: a heading in lamplight starts each part, and the words under it are quieter. */
+.band h2 { color: var(--accent); }
+.band p { color: var(--body); }
+/* A row of screens, swiped sideways (see deck.js). It lets presses through to the sky, the moon and the house. */
+.deck { position: relative; display: flex; height: 100vh; height: 100svh; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; pointer-events: none; }
+.deck::-webkit-scrollbar { display: none; }
+#deck > main, #deck > div, main > div { display: contents; }
+.intro .deck { overflow: hidden; }
+#deck :is(header, footer) { flex: 0 0 100%; overflow: hidden; scroll-snap-align: center; scroll-snap-stop: always; }
+
+/* Each part is one card, but it has no edges: the lantern's light is what holds it together (see Company.astro).
+   Every card is the same size in the same place, so nothing jumps.
+   On a phone there is no room for a whole part at once, so some of its leaves wait behind tabs (see tabs.js). */
+.band { display: grid; grid-template-rows: minmax(min-content, 1fr); flex: 0 0 auto; align-self: center; position: relative; width: var(--w); height: min(660px, 100svh - var(--above) - var(--below)); margin: var(--above) calc((100% - var(--w)) / 2) var(--below); padding: var(--space) var(--pad); overflow: hidden; scroll-snap-align: center; scroll-snap-stop: always; pointer-events: auto; animation: card linear both; animation-timeline: view(inline); }
+@media (min-width: 821px) { .leaf { display: contents; } .band > .tabs { display: none; } }
+@media (max-width: 820px) {
+  #education, .leaf.waiting { display: none; }
+  .band:has(> .tabs) { grid-template-rows: auto minmax(min-content, 1fr); padding-top: 8px; }
+  .band > .wrap { display: block !important; }
+  .band .side, .band .tell { display: contents !important; }
+}
+/* Tabs are words on the card, and the lamp is on under the one you are reading. */
+.tabs { display: flex; gap: clamp(16px, 5vw, 32px); margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+.band .tabs button { min-height: 44px; margin-bottom: -1px; padding: 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--body); font-size: 15px; white-space: nowrap; }
+.band .tabs button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+/* One movement for everything: what you leave steps back into the dark, and what comes steps out of it.
+   The browser does it by itself, tied to the swipe, with no script in between. */
+@keyframes card { 0%, 24%, 76%, 100% { opacity: 0; transform: scale(.96); } 50% { opacity: 1; transform: none; } }
+.first { animation: card linear both; animation-timeline: view(inline); }
+.intro .first { animation: none; } /* or Skip would be placed inside it, not in the corner of the screen */
+@supports not (animation-timeline: view(inline)) { .band, .first { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .band, .first { animation: none !important; } }
+/* Whatever the window or the zoom, a card is drawn smaller before it is ever cut off (see fit in deck.js).
+   Only when that would make it too small to read, on a phone held sideways, does it scroll. */
+@media (min-width: 821px) { .band > .wrap { zoom: var(--fit, 1); } }
+.first { zoom: var(--fit, 1); }
+@media (max-width: 820px) { .leaf { zoom: var(--fit, 1); } }
+.tall { overflow-y: auto !important; scrollbar-width: none; }
+.band > .wrap { width: 100%; max-width: none; }
+/* A laptop has less height, so everything draws in a little and each part still fits its card. */
+@media (min-width: 821px) and (max-height: 840px) {
+  :root { --under: 14px; --space: 20px; --above: 72px; --below: 66px; }
+  .band { font-size: 15.5px; line-height: 1.5; }
+  .band h2 { font-size: clamp(28px, 2.7vw, 38px); }
+  .band h3 { font-size: 20px; }
+}
+@media (min-width: 821px) and (max-height: 700px) { :root { --under: 8px; --space: 12px; --above: 66px; --below: 58px; } .band h2 { font-size: 28px; } .band { font-size: 15px; line-height: 1.45; } }
 .wrap { max-width: calc(1200px + 2 * var(--gutter)); margin-inline: auto; }
 /* The first and the last screen: words on the left, the moon on the right, the house below. */
 .first { width: 100%; max-width: calc(1200px + 4 * var(--gutter)); padding: 16px var(--gutter) calc(var(--hills) * .62); }
 .half { position: relative; width: 50%; }
 @media (max-width: 640px) { .half { width: 100%; } .first { padding-bottom: calc(var(--hills) * .95); } }
-.go { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 23px; background: var(--fill); color: var(--on-fill); font-size: 15px; line-height: 1; text-decoration: none; }
-.go:hover { text-decoration: underline; }
+.go, .plank { position: relative; z-index: 0; display: inline-flex; align-items: center; min-height: 46px; padding: 0 24px 0 20px; border: 0; border-radius: 0; background: none; color: #fff0d2; font: 700 15.5px/1 var(--font); text-decoration: none; text-shadow: 0 1px 2px #000a; transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
+/* A plank from the same tree as the signposts. */
+.go::before, .plank::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 3px; background: linear-gradient(#ffb45e2b, #5a2c1040), url(../assets/wood-dusk.webp) 30% 50% / 150% 170%; box-shadow: 0 5px 14px #0007, inset 0 1px 0 #ffdca840, inset 0 -2px 3px #0005; } /* near enough to the lantern to be warm */
+.go:hover, .plank:hover:not(:disabled) { color: #fff3d6; transform: rotate(-1.5deg) translateY(-2px); }
+.go:active, .plank:active { transform: translateY(1px); }
 .tap { display: inline-flex; align-items: center; min-height: 44px; }
 
-button, .field { font: 600 15px/1 var(--font); min-height: 46px; border-radius: 23px; border: 1px solid var(--edge); color: var(--ink); }
-button { padding: 0 20px; background: var(--button); cursor: pointer; touch-action: manipulation; }
+button, .field { font: 600 15.5px/1 var(--font); min-height: 46px; border-radius: 4px; border: 1px solid #a9805a80; color: var(--ink); }
+button { padding: 0 20px; background: linear-gradient(#150b05b8, #150b05cc), url(../assets/wood-dusk.webp) 30% 50% / 150% 170%; cursor: pointer; touch-action: manipulation; }
+/* Paper things hung from the top of the screen, to be tugged. */
+.charm { position: relative; width: 44px; height: 60px; min-height: 0; padding: 0; border: 0; background: none; transform-origin: 50% -40px; transition: transform .5s cubic-bezier(.3, 2.2, .5, 1); }
+.charm svg { width: 40px; height: 60px; margin: 0 auto; overflow: visible; }
+.charm:hover { animation: sway 1.8s ease-in-out infinite; }
+.charm:active { transform: translateY(9px); animation: none; transition-duration: .08s; }
+.charm .thread { stroke: #a08a6c; stroke-width: 1; stroke-opacity: .7; }
+.charm .paper { fill: #efe6d3; stroke: #b9a98a; stroke-width: .6; transition: fill .5s; }
+.charm:hover .paper { fill: #fff6e0; }
+@keyframes sway { 0%, 100% { rotate: 0deg; } 25% { rotate: 5deg; } 75% { rotate: -5deg; } }
+@media (prefers-reduced-motion: reduce) { .charm { animation: none !important; transition: none; } }
 button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
 button:disabled { opacity: .5; cursor: default; }
 button[aria-pressed=true], button[aria-expanded=true], button[aria-pressed=true]:hover:not(:disabled), button[aria-expanded=true]:hover:not(:disabled) { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
 .field { width: 100%; padding: 0 18px; background: var(--night); }
 
-/* The cool half and the warm half, used wherever both sides of a thing are shown. */
-.halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.dark, .lit { padding: var(--space) var(--gutter); }
-.lit { color: var(--pale-ink); border-left: 1px solid var(--line); }
-.lit button { color: var(--pale-ink); border-color: var(--pale-soft); background: none; }
-.lit button:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
-.inner { max-width: 600px; }
-.dark > .inner { margin-left: auto; }
-@media (max-width: 820px) {
-  .halves { grid-template-columns: minmax(0, 1fr); }
-  .inner { max-width: none; }
-  .lit { border: 0; }
-  .lit > .inner { padding-left: 18px; border-left: 2px solid var(--line); }
-}
-
-/* What the cloud and the moon say when you switch them. */
-.says { width: max-content; max-width: min(250px, calc(100vw - 110px)); padding: 8px 14px; border-radius: 16px; background: #f1ede4; color: #1c2230; font: 600 14px/1.4 var(--font); pointer-events: none; opacity: 0; transform: translateX(8px); transition: opacity .25s, transform .25s; }
-.says.on { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .says { transition: none; } }
 
 .skip { position: absolute; left: -999px; z-index: 9; background: var(--fill); color: var(--on-fill); padding: 12px 18px; }
 .skip:focus { left: 12px; top: 12px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-width: 820px) { :root { --side: 10px; --above: 72px; --below: 78px; } }
+@media (max-width: 820px) { :root { --under: 12px; --space: 20px; } .band { font-size: 16.5px; line-height: 1.5; } .band h2 { font-size: 29px; } }
+@media (max-width: 820px) and (max-height: 760px) { :root { --space: 16px; --above: 66px; --below: 72px; } .band { font-size: 14.5px; line-height: 1.43; } .band h2 { font-size: 25px; } .band h3 { font-size: 19px; } }
 
-/* Landing on a section (see arrive.js). */
-.waiting { opacity: 0; }
-main section, #contact { transition: opacity .35s; }
-.later { opacity: 0; }
 .resting, .resting * { animation-play-state: paused !important; }
-h2 .w { display: inline-block; }
-h2 .w i { position: relative; font-style: normal; color: transparent; }
-h2 .w i.on { color: inherit; }
-h2 .w i.at::after { content: ""; position: absolute; left: calc(100% + .1em); top: .1em; width: .54em; height: 1em; background: var(--accent); }
+
+/* Inside a project, the cards wait outside. The menu stays. */
+.open #deck :is(section, footer, .first) { visibility: hidden; }
 
 /* Everything that is dark during the opening and then arrives. */
 [data-fade] { transition: opacity 1.2s; }
@@ -89,3 +135,5 @@ h2 .w i.at::after { content: ""; position: absolute; left: calc(100% + .1em); to
 /* What you can’t see, you can’t press: a click to begin must not land on a hidden button. */
 .intro [data-fade], .intro [data-fade] * { pointer-events: none !important; }
 .intro, .intro body { background: #05080a; }
+
+::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .6s; }

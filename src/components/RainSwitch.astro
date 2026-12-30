@@ -1,57 +1,25 @@
-<button id="rainFloat" type="button" role="switch" aria-checked="true" aria-label="Rain" title="Rain" data-fade>
-  <svg viewBox="0 0 62 50" aria-hidden="true">
-    <rect class="track" x=".5" y="13.500" width="61" height="25" rx="12.500" />
-    <g class="slide">
-      <g class="falling" stroke="#9fc0f2" stroke-width="2" stroke-linecap="round"><path d="M10 34v5" /><path d="M18 34v5" /><path d="M26 34v5" /></g>
-      <path class="leak" fill="#9fc0f2" d="M24 33c1.800 2.600 2.600 3.800 2.600 5a2.600 2.600 0 0 1-5.200 0c0-1.200.8-2.400 2.600-5z" />
-      <g class="cloud">
-        <path class="puff" d="M9 34a8 8 0 0 1-1.500-15.800A10.500 10.500 0 0 1 27 13.500 9 9 0 0 1 28.500 31.300Q27.500 34 25 34z" />
-        <g class="relieved"><path d="M10.500 23q2-2.600 4 0M20.500 23q2-2.600 4 0" /><path class="mouth" d="M14.500 26.500h6q-.6 4-3 4t-3-4z" /></g>
-        <g class="holding"><circle class="cheek" cx="9.500" cy="27" r="3.400" /><circle class="cheek" cx="25.500" cy="27" r="3.400" /><circle class="eye" cx="13" cy="22" r="2.700" /><circle class="eye" cx="22" cy="22" r="2.700" /><circle class="dot" cx="13.300" cy="22.600" r="1.100" /><circle class="dot" cx="21.700" cy="22.600" r="1.100" /><path d="M10 18l4 1.200M25 18l-4 1.200M15 28.500q1.200-1.400 2.500 0t2.500 0" /></g>
-      </g>
-    </g>
+<button id="rainBtn" class="charm" type="button" role="switch" aria-checked="true" aria-label="Rain" title="Rain">
+  <svg viewBox="0 0 40 62" aria-hidden="true">
+    <path class="thread" d="M20-60V26" />
+    <g class="drops"><path d="M11 44v5" /><path d="M20 44v5" /><path d="M29 44v5" /></g>
+    <path class="paper" d="M9 42a7.500 7.500 0 0 1-1-14.900A10 10 0 0 1 26.500 23.500 8 8 0 0 1 35 31.500 5.600 5.600 0 0 1 33 42z" />
   </svg>
-  <span class="name" aria-hidden="true">Rain</span>
 </button>
-<p id="cloudSays" class="says" role="status"></p>
-
-<script>import '../scripts/talk.js';</script>
 
 <style>
-  /* The rain switch from the first screen, floating above the lantern while you read. rain.js runs both.
-     Its knob is a cloud: relieved while it rains, and holding it in when you turn the rain off. */
-  button { position: fixed; z-index: 8; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(122px + env(safe-area-inset-bottom, 0px)); width: 62px; min-height: 44px; padding: 0; border: 0; border-radius: 16px; background: none; visibility: hidden; opacity: 0; transition: opacity .3s, visibility .3s; }
-  button:global(.show) { visibility: visible; opacity: 1; }
-  svg { width: 100%; overflow: visible; }
-  .track { fill: var(--panel); stroke: var(--edge); transition: fill .3s; }
-  [aria-checked=true] .track { fill: #2b4468; }
-  .slide { transform: translateX(-1px); transition: transform .4s cubic-bezier(.3, 1.4, .5, 1); }
-  [aria-checked=true] .slide { transform: translateX(26px); }
-  .puff { fill: #f0b9b4; stroke: #4a3038; stroke-width: 1; transition: fill .5s; }
-  [aria-checked=true] .puff { fill: #e6ecf6; stroke: #33415a; }
-  .relieved, .holding { fill: none; stroke: #2a2f3c; stroke-width: 1.500; stroke-linecap: round; }
-  .relieved, .falling, [aria-checked=true] :is(.holding, .leak) { visibility: hidden; }
-  [aria-checked=true] :is(.relieved, .falling) { visibility: visible; }
-  .mouth { fill: #7d3b46; stroke-width: 1; }
-  .eye { fill: #fff; stroke-width: 1; }
-  .dot { fill: #2a2f3c; stroke: none; }
-  .cheek { fill: #e4776f; stroke: none; }
-  .cloud { transform-origin: 17px 34px; animation: strain 3.6s ease-in-out infinite; }
-  [aria-checked=true] .cloud { animation: breathe 3s steps(12) infinite; }
-  .leak { opacity: 0; animation: leak 3.6s ease-in infinite; }
-  .falling path { animation: drip .8s steps(12) infinite; }
-  .falling path:nth-child(2) { animation-delay: -.5s; }
-  .falling path:nth-child(3) { animation-delay: -.25s; }
-  /* It swells, trembles, loses one drop, and pulls itself together. */
-  @keyframes strain { 0%, 100% { transform: none; } 45% { transform: scale(1.08, 1.05); } 50%, 58%, 66% { transform: scale(1.1, 1.06) translateX(-1px); } 54%, 62%, 70% { transform: scale(1.1, 1.06) translateX(1px); } 78% { transform: scale(.97, .98); } }
-  @keyframes leak { 0%, 70% { transform: none; opacity: 0; } 74% { opacity: 1; } 95%, 100% { transform: translateY(16px); opacity: 0; } }
-  @keyframes drip { from { transform: translateY(-3px); opacity: 1; } to { transform: translateY(11px); opacity: 0; } }
-  @keyframes breathe { 50% { transform: scale(1.03, .97); } }
-  button:not(:global(.show)) * { animation-play-state: paused; }
-  .name { display: block; margin-top: -3px; padding: 5px 0; border-radius: 12px; border: 1px solid var(--edge); background: var(--panel); color: var(--ink); font: 700 14px/1 var(--font); text-align: center; }
-  button:hover .name { color: var(--accent); }
+  /* A paper cloud beside the paper moon, because they are the two things you can change about the sky.
+     While it rains, it rains from this one too. */
+  button { margin-left: clamp(10px, 2.2vw, 36px); }
+  .drops { fill: none; stroke: #a9c6f2; stroke-width: 2; stroke-linecap: round; transition: opacity .4s; }
+  .drops path { animation: drip 1s linear infinite; } .drops path:nth-child(2) { animation-delay: -.6s; } .drops path:nth-child(3) { animation-delay: -.3s; }
+  [aria-checked=false] .drops { opacity: 0; } [aria-checked=false] .drops path { animation: none; }
+  [aria-checked=true] .paper { fill: #b9c4d6; stroke: #7f8da6; }
+  @keyframes drip { from { transform: translateY(-5px); opacity: 1; } to { transform: translateY(12px); opacity: 0; } }
 
-  p { position: fixed; z-index: 8; right: calc(max(12px, env(safe-area-inset-right, 0px)) + 74px); bottom: calc(158px + env(safe-area-inset-bottom, 0px)); border-bottom-right-radius: 4px; }
-  @media (max-width: 480px) { button { width: 52px; bottom: calc(104px + env(safe-area-inset-bottom, 0px)); } .name { display: none; } p { right: 74px; bottom: calc(118px + env(safe-area-inset-bottom, 0px)); } }
-  @media (prefers-reduced-motion: reduce) { .slide { transition: none; } .cloud, .leak, .falling path { animation: none !important; } }
+  @media (max-width: 680px) {
+    button { order: 1; margin-left: 6px; }
+    /* Past the first screen the lanterns share their line with it. */
+    :global(.scrolled) button { order: 3; margin: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .drops path { animation: none !important; } }
 </style>

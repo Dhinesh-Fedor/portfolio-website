@@ -29,7 +29,7 @@ const open = () => {
   }
   out.gain.cancelScheduledValues(ctx.currentTime);
   out.gain.setTargetAtTime(0.85, ctx.currentTime, 0.05);
-  ctx.resume();
+  ctx.resume().catch(() => {});
   silence(30000);
   return true;
 };

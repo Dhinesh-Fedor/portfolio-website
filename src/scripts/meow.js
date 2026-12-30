@@ -12,12 +12,12 @@ export const meow = async () => {
   clearTimeout(closing);
   closing = setTimeout(() => { ctx?.close(); ctx = sound = last = undefined; }, 5000); // frees the decoded sound
   const mine = (ctx ??= new AudioContext()), which = turn++ % MEOWS;
-  mine.resume();
+  mine.resume().catch(() => {});
   const bytes = await file;
   if (!bytes || mine !== ctx) return;
-  sound ??= mine.decodeAudioData(bytes.slice(0));
+  sound ??= mine.decodeAudioData(bytes.slice(0)).catch(() => null);
   const buffer = await sound;
-  if (mine !== ctx) return;
+  if (!buffer || mine !== ctx) return;
   last?.stop(); // one cat, one mouth
   last = new AudioBufferSourceNode(mine, { buffer });
   last.connect(mine.destination);

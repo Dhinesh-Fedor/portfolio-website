@@ -1,82 +1,61 @@
 ---
 import { pairs } from '../data/pairs.js';
-import Elf from './demos/Elf.astro';
-import Race from './demos/Race.astro';
-import Store from './demos/Store.astro';
-import Lan from './demos/Lan.astro';
-
-const demos = { elf: Elf, race: Race, store: Store, lan: Lan };
+import { asset } from '../lib/asset.js';
+import Vignette from './Vignette.astro';
 ---
-<section id="work">
-  <div class="halves title">
-    <div class="dark"><h2 class="inner">Some questions I can answer by building. <span>Others I just carry around.</span></h2></div>
-    <div class="lit"><h2 class="inner">Others I just carry around.</h2></div>
+<!-- Four lit windows. Each one opens onto the project's own page (see Projects.astro). -->
+<section id="work" class="band">
+  <div class="wrap">
+    <div class="leaf">
+    <h2>Some questions I can answer by building.</h2>
+    <p class="hint">Every window is lit. Press one to look inside.</p>
+    <ul>
+      {pairs.map((p) => (
+        <li>
+          <a href={asset(`work/${p.slug}/`)} data-open={p.slug}>
+            <span class="window"><Vignette of={p.demo} /></span>
+            <span class="words">
+              <h3>{p.question}</h3>
+              <span class="name"><b>{p.name}</b> <i>{p.tech}</i></span>
+              <span class="proof">{p.proof}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    </div>
   </div>
-  {pairs.map((p) => {
-    const Demo = demos[p.demo];
-    return (
-      <article class="halves">
-        <div class="dark">
-          <div class="inner">
-            <h3>{p.question}</h3>
-            <p class="name"><b>{p.name}</b> <span>{p.tech}</span></p>
-            <p class="proof">{p.proof}</p>
-            <p>{p.text}</p>
-            <div class="acts">
-              <a class="tap" href={p.href} aria-label={`${p.name} on GitHub`}>See the code</a>
-              <details>
-                <summary>What broke</summary>
-                <p class="broke">{p.broke}</p>
-              </details>
-              <details>
-                <summary>{p.invite}</summary>
-                <Demo />
-              </details>
-            </div>
-          </div>
-        </div>
-        <div class="lit">
-          <div class="inner">
-            <h3>{p.wonder}</h3>
-            <p>{p.thought}</p>
-          </div>
-        </div>
-      </article>
-    );
-  })}
 </section>
 
 <style>
-  article > div { padding-block: 13px; }
-  .title > div { padding-bottom: 4px; }
-  .title span { display: none; }
-  /* The question stays in view while its project scrolls past. */
-  article .lit .inner { position: sticky; top: 20vh; }
-  .lit h3 { font-size: clamp(21px, 2.1vw, 30px); line-height: 1.25; }
-  .lit p { margin-top: 14px; font: 600 15.5px / 1.65 var(--font); max-width: 54ch; }
-  .dark p { margin-top: 7px; }
-  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; }
-  details[open] { flex-basis: 100%; }
-  .dark a { margin-right: 6px; text-decoration-color: var(--accent); }
-  summary { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 18px 0 14px; border: 1px solid var(--edge); border-radius: 22px; background: var(--button); cursor: pointer; list-style: none; touch-action: manipulation; }
-  summary::-webkit-details-marker { display: none; }
-  summary::before { content: "+"; color: var(--accent); font-weight: 700; }
-  [open] > summary::before { content: "−"; }
-  summary:hover { border-color: var(--accent); color: var(--accent); }
-  .dark .broke { margin: 12px 0 6px; padding-left: 14px; border-left: 2px solid var(--accent); color: var(--soft); }
-  .name b { font-size: 18px; }
-  .dark .proof { margin-top: 4px; color: var(--accent); }
-  .name span { color: var(--soft); margin-left: 8px; }
-  @media (max-width: 820px) { .title .lit { display: none; } .title span { display: inline; color: var(--accent); } article .lit .inner { position: static; } }
-  @media (max-width: 480px) {
-    .name span { display: block; margin: 0; }
-    .acts { gap: 8px 7px; font-size: 13.5px; }
-    .acts a { margin-right: 0; font-size: inherit; }
-    summary { padding: 0 12px 0 10px; gap: 7px; }
+  @media (min-width: 821px) { .wrap { display: flex; flex-direction: column; } ul { flex: 1; align-content: center; } }
+  ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(22px, 4.500vh, 48px) var(--cols); margin-top: var(--under); }
+  a { display: grid; grid-template-columns: clamp(150px, 13.5vw, 214px) minmax(0, 1fr); gap: clamp(16px, 1.800vw, 28px); align-items: start; text-decoration: none; outline-offset: 10px; }
+  /* The windows of the house: a wooden frame, a sill, and lamplight that comes up when you do. */
+  .window { position: relative; display: block; aspect-ratio: 4 / 3; border: 7px solid var(--timber); border-radius: 3px; overflow: visible; background: radial-gradient(ellipse 75% 80% at 50% 62%, #b8702f, #7a4420 52%, #3d2010); box-shadow: 0 0 44px #ffb45e2b, inset 0 0 14px #1a0f08a0, inset 0 0 0 1px #ffcf8a30; transition: transform .3s; }
+  .window::before { content: ""; position: absolute; inset: 0; background: #1a0f08; border-radius: inherit; opacity: .22; z-index: 1; transition: opacity .35s; }
+  .window::after { content: ""; position: absolute; left: -13px; right: -13px; bottom: -15px; height: 9px; border-radius: 2px; background: var(--sill); }
+  a:is(:hover, :focus-visible) .window { transform: scale(1.035); }
+  a:is(:hover, :focus-visible) .window::before { opacity: 0; }
+  a:is(:hover, :focus-visible) h3 { color: var(--accent); }
+  h3 { transition: color .2s; }
+  .hint { margin-top: 6px; color: var(--soft); }
+  .words > span { display: block; margin-top: 8px; }
+  .name b { font-size: 18px; } .name i { display: block; font-style: normal; color: var(--soft); }
+  .proof { color: var(--body); text-wrap: balance; }
+  @media (hover: none) { .window::before { opacity: 0; } }
+  @media (max-width: 1100px) { a { grid-template-columns: 128px minmax(0, 1fr); } }
+  /* On a phone, all four windows of the house on one card. What each is built with waits inside. */
+  @media (max-width: 820px) {
+    ul { gap: 24px 20px; margin-top: 18px; }
+    a { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .window { aspect-ratio: 1.6; margin: 0 6px; border-width: 6px; }
+    h3 { font-size: 17.5px; line-height: 1.2; }
+    .words > span { margin-top: 5px; font-size: 14.5px; line-height: 1.35; }
+    .name b { font-size: 15.5px; } .name i { display: none; }
   }
-</style>
-<style is:global>
-  .demo { margin-top: 14px; background: var(--deep); border-radius: 14px; padding: clamp(16px, 2vw, 24px); }
-  .demo .note { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--soft); }
-  .demo label { display: block; font-size: 15px; margin-bottom: 8px; }
+  @media (min-width: 600px) and (max-width: 820px) { ul { gap: 24px 36px; } .window { width: min(270px, 100% - 12px); } h3 { font-size: 22px; } .words > span { font-size: 16.5px; } .name b { font-size: 18px; } }
+  @media (max-width: 820px) and (max-height: 860px) { .hint { display: none; } }
+  @media (max-width: 820px) and (max-height: 760px) { ul { gap: 16px 18px; margin-top: 12px; } .window { aspect-ratio: 1.8; } h3 { font-size: 16px; } .proof { display: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .window { transition: none; } }
 </style>

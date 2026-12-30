@@ -1,28 +1,28 @@
-// The menu stays with you, and marks the part of the page you are in.
+// The menu stays with you, and marks the card you are on. Its lantern comes on, and stays on.
+import { spot } from './deck.js';
+import { small } from './tabs.js';
+
 const nav = document.querySelector('nav');
-const links = [...nav.querySelectorAll('.path a')];
-
-const mark = (id) => {
-  links.forEach((a) => (a.hash === `#${id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+const all = [...nav.querySelectorAll('.path a')];
+// Which screen each lantern stands for. A phone has no Study card, so it has no lantern for one.
+let links, stops;
+const list = () => {
+  links = all.filter((a) => !small.matches || a.hash !== '#education');
+  stops = links.map((a) => all.indexOf(a) + 1);
+  all.forEach((a) => a.removeAttribute('aria-current'));
+  was = undefined;
 };
-// One part has no link of its own, so it counts towards the one before it.
-const partOf = (el) => (el.matches('.record') ? 'work' : el.id);
-const spy = new IntersectionObserver((seen) => seen.forEach((s) => s.isIntersecting && mark(partOf(s.target))), { rootMargin: '-35% 0px -64% 0px' });
-for (const id of ['top', ...links.map((a) => a.hash.slice(1))]) spy.observe(document.getElementById(id));
-document.querySelectorAll('.record').forEach((el) => spy.observe(el));
 
-// How far the light has travelled: 0 at the first moon, 1 at the last, and exactly on a moon when its part begins.
-const parts = links.map((a) => document.getElementById(a.hash.slice(1)));
-let queued = false;
+let was;
 const settle = () => {
-  queued = false;
-  nav.classList.toggle('scrolled', scrollY > 24);
-  const line = innerHeight * 0.35, tops = parts.map((el) => el.getBoundingClientRect().top - line);
-  const next = tops.findIndex((y) => y > 0);
-  const at = next === 0 ? 0 : next < 0 ? parts.length - 1 : next - 1 + tops[next - 1] / (tops[next - 1] - tops[next]);
-  nav.style.setProperty('--at', (at / (parts.length - 1)).toFixed(3));
+  const at = spot(), now = Math.round(at);
+  nav.classList.toggle('scrolled', at > 0.05);
+  const mine = stops.findLastIndex((stop) => stop <= now);
+  if (mine !== was) links.forEach((a, i) => (i === mine ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  was = mine;
+  links[mine]?.classList.add('been');
 };
-const soon = () => { if (!queued) { queued = true; requestAnimationFrame(settle); } };
-addEventListener('scroll', soon, { passive: true });
-addEventListener('resize', soon);
+addEventListener('deck', settle);
+small.addEventListener('change', () => { list(); settle(); });
+list();
 settle();

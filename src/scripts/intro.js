@@ -6,6 +6,7 @@ import { showRain, hideRain, startRain, play as playRain } from './rain.js';
 import { strike as lightning } from './storm.js';
 import { openKeys, closeKeys, strike } from './keys.js';
 import { allowed } from './sound.js';
+import { main } from './deck.js';
 
 const page = document.documentElement;
 const box = document.getElementById('opening');
@@ -66,6 +67,7 @@ const invitation = () => new Promise((done) => {
 
 const play = async (delay) => {
   const mine = ++run;
+  if (!document.getElementById('hood').hidden) document.getElementById('hoodBtn').click(); // the words are typed where it would be
   letters.forEach((l) => l.classList.remove('on'));
   cursorAt(null);
   box.hidden = false;
@@ -107,7 +109,7 @@ window.introReady = true; // tells the safety timer in Base.astro we made it
 if (page.classList.contains('intro')) play(300);
 
 document.getElementById('again').addEventListener('click', () => {
-  scrollTo({ top: 0, behavior: 'instant' });
+  main.go(0, true);
   startRain(); // the beginning always has its storm
   if (!calm.matches) { openKeys(); play(900); }
   document.getElementById('top').focus({ preventScroll: true });

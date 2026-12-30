@@ -107,15 +107,17 @@ root.addEventListener('keydown', (e) => {
 // A small copy of the page's own moon, for the window.
 const moon = document.getElementById('moon'), paneMoon = document.getElementById('paneMoon');
 const hangMoon = () => {
-  if (!visible || !moon.classList.contains('ready')) return;
+  if (!moon.classList.contains('ready')) return;
   const small = document.createElement('canvas');
   small.width = small.height = 128;
   small.getContext('2d').drawImage(moon, 0, 0, 128, 128);
   paneMoon.setAttribute('href', small.toDataURL());
 };
-// Shortly after, because the moon may still be loading, growing or changing its light.
+// A moment later, because the moon may still be growing or changing its light, and never during a swipe: copying it is slow.
 let hanging;
-const hangSoon = () => { hangMoon(); clearTimeout(hanging); hanging = setTimeout(hangMoon, 700); };
+const hangSoon = () => { clearTimeout(hanging); hanging = setTimeout(hangMoon, 700); };
+addEventListener('settled', () => { if (visible) hangSoon(); });
+addEventListener('deck', () => clearTimeout(hanging));
 addEventListener('themechange', hangSoon);
 moon.addEventListener('click', hangSoon);
 moon.addEventListener('transitionend', hangSoon);

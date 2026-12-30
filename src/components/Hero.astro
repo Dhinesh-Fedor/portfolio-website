@@ -2,35 +2,37 @@
 import { site } from '../data/site.js';
 import { paper } from '../data/profile.js';
 import Opening from './Opening.astro';
+import RainSwitch from './RainSwitch.astro';
 import { asset } from '../lib/asset.js';
 
-const parts = [['about', 'Me', .22], ['education', 'Study', .5], ['work', 'Work', .72], ['questions', 'Questions', .9], ['contact', 'Contact', 1]];
-// The lit part of a moon: half a circle on the right, closed by the curve where day meets night.
-const phase = (lit) => `M0-7.500A7.500 7.500 0 0 1 0 7.500A${(7.5 * Math.abs(1 - 2 * lit)).toFixed(2)} 7.500 0 0 ${lit > .5 ? 1 : 0} 0-7.500z`;
+// Five small lanterns on one wire. The wire sags, so each hangs a little lower towards the middle.
+const parts = [['about', 'Me'], ['education', 'Study'], ['work', 'Work'], ['skills', 'On paper'], ['contact', 'Contact']];
+const sag = (t) => (32 * t * (1 - t)).toFixed(1);
 ---
 <header id="top" tabindex="-1">
   <nav class="wrap" aria-label="Main" data-fade>
     <a class="brand" href="#top">{site.title}</a>
-    <!-- The moon's path. Each part of the page is a phase, from a crescent to full, and the light travels along it as you read. -->
+    <!-- Lanterns on a wire, one for each part. They come on as you reach them, and stay on. -->
     <div class="path">
-      <svg class="arc" viewBox="0 0 500 40" preserveAspectRatio="none" aria-hidden="true"><path d="M50 20Q250 4 450 20" /><path class="gone" pathLength="1" d="M50 20Q250 4 450 20" /></svg>
-      <i class="spark" aria-hidden="true"></i>
-      {parts.map(([id, label, lit], i) => (
-        <a href={`#${id}`} style={`--drop:${[8, 2, 0, 2, 8][i]}px`}>
-          <svg viewBox="-9 -9 18 18" aria-hidden="true"><circle r="7.500" /><path d={phase(lit)} /></svg>
+      <svg class="wire" viewBox="0 0 600 14" preserveAspectRatio="none" aria-hidden="true"><path d="M-34-22Q-16-3 10 1Q300 19 590 1Q616-3 634-22" /></svg>
+      {parts.map(([id, label], i) => (
+        <a href={`#${id}`} style={`--drop:${sag(i / 4)}px;--drop-4:${sag(Math.max(0, i - 1) / 3)}px`}>
+          <span class="lamp" aria-hidden="true"><i></i></span>
           <span>{label}</span>
         </a>
       ))}
     </div>
+    <!-- One page, pegged up on a thread. Point at it and it unrolls. -->
     <a class="cv" href={asset(site.resume)}>
-      <svg viewBox="-9 -9 18 18" aria-hidden="true"><path d="M-5.500-8H2L5.500-4.500V8H-5.500z" /><path class="lines" d="M-2.800-1.500H2.800M-2.800 1.500H2.800M-2.800 4.500H1" /></svg>
-      <span>Resume</span>
+      <span class="sheet">Resume<svg viewBox="0 0 46 40" aria-hidden="true"><path d="M0 2H46M0 8H40M0 14H44M0 24H30M0 30H43M0 36H36" /></svg></span>
     </a>
-    <button id="theme" type="button" role="switch" aria-checked="false" aria-label="Evening light"><span class="track"><span class="knob"><svg viewBox="0 0 28 28" aria-hidden="true">
-      <g class="shift"><path class="shades" d="M4.500 10.500h19v1.500l-1 .5c0 3-1.500 4.500-3.700 4.500-2.300 0-3.600-1.700-3.800-4h-2c-.2 2.300-1.500 4-3.800 4-2.200 0-3.700-1.500-3.700-4.500l-1-.5z" /><path class="glint" d="M7.500 12.500l1.500 2.500M17 12.500l1.500 2.500" /><path class="line" d="M11 21q4 1.800 6.500-1.300" /></g>
-      <g class="woken"><path class="line" d="M6.500 14.500q2.300 1.800 4.600 0M16.900 14.500q2.300 1.800 4.600 0" /><ellipse class="yawn" cx="14" cy="21" rx="2.600" ry="3.200" /><path class="cap" d="M3 9.500C5-3 21-6 29 6l1.500 6-4.500-3.500z" /><path class="stripes" d="M10 1.500l2 4.500M16.500-.3l1.500 5M23 1.800l-.5 4.500" /><path class="brim" d="M3.500 9.500Q14 4.500 25 9" /><circle class="brim-ball" cx="30.500" cy="13" r="2.600" /></g>
-    </svg></span></span></button>
-    <p id="moonSays" class="says" role="status"></p>
+    <RainSwitch />
+    <!-- A paper moon on a thread. Tug it, and it is evening: the moon turns round and the sun is on its back. -->
+    <button id="theme" class="charm" type="button" role="switch" aria-checked="false" aria-label="Evening light" title="Midnight or evening"><svg viewBox="0 0 40 62" aria-hidden="true">
+      <path class="thread" d="M20-60V22" />
+      <g class="midnight"><path class="paper" d="M25 22a15 15 0 1 0 9.500 21.500A12.500 12.500 0 0 1 25 22z" /><path class="paper" d="M32.500 26l1.200 3 3 1.200-3 1.200-1.200 3-1.200-3-3-1.200 3-1.200z" /></g>
+      <g class="evening"><circle class="sun" cx="20" cy="37" r="9" /><path class="rays" d="M20 22v3.500M20 48.500V52M5 37h3.500M31.500 37H35M9.400 26.400l2.500 2.500M28.100 45.100l2.500 2.500M9.400 47.600l2.500-2.500M28.100 28.900l2.500-2.500" /></g>
+    </svg></button>
   </nav>
 
   <div class="first wrap">
@@ -38,7 +40,8 @@ const phase = (lit) => `M0-7.500A7.500 7.500 0 0 1 0 7.500A${(7.5 * Math.abs(1 -
       <Opening />
       <div id="words" data-fade="late">
         <h1>I look into machines, and up at the sky.</h1>
-        <p class="hello">I’m {site.name}, {site.intro} I’m also first author of a <a href={paper.href}>published paper</a> on clearing smoke from surgical images. Away from the screen, it’s music, the sky and the moon.</p>
+        <p class="hello">I’m {site.name}, {site.intro} I’m also first author of a <a href={paper.href}>published paper</a>.</p>
+        <p class="looking">{site.looking}</p>
       </div>
       <!-- Takes the place of the words above, so the moon and the house stay where they are. -->
       <div id="hood" hidden>
@@ -55,8 +58,7 @@ const phase = (lit) => `M0-7.500A7.500 7.500 0 0 1 0 7.500A${(7.5 * Math.abs(1 -
       </div>
       <div class="controls" data-fade="late">
         <a class="go" href="#work">See what I’ve built</a>
-        <button id="rainBtn" type="button" aria-pressed="true">Stop the rain</button>
-        <button id="hoodBtn" type="button" aria-expanded="false" aria-controls="hood">Look underneath</button>
+        <button id="hoodBtn" class="quiet" type="button" aria-expanded="false" aria-controls="hood">Look underneath</button>
       </div>
       <p id="moonText" data-fade="late">&nbsp;</p>
     </div>
@@ -75,73 +77,57 @@ const phase = (lit) => `M0-7.500A7.500 7.500 0 0 1 0 7.500A${(7.5 * Math.abs(1 -
 
 <style>
   /* Each svh value has a vh one before it for browsers that don’t know svh. */
-  header { --nav: 84px; padding-top: var(--nav); min-height: 100vh; min-height: 100svh; outline: none; }
+  header { --nav: 84px; padding-top: var(--nav); outline: none; }
   nav { position: fixed; z-index: 7; inset: 0 0 auto; margin-inline: auto; width: 100%; padding: 12px var(--gutter); }
-  /* No bar, only sky: whatever scrolls up fades into it. */
-  nav::before { content: ""; position: absolute; z-index: -1; inset: 0 auto -22px 50%; width: 100vw; transform: translateX(-50%); background: linear-gradient(var(--bar-top) 68%, transparent); opacity: 0; transition: opacity .25s; pointer-events: none; }
+  /* No bar, only sky: the menu rests on it. */
+  nav::before { content: ""; position: absolute; z-index: -1; inset: 0 auto -22px 50%; width: 100vw; transform: translateX(-50%); background: linear-gradient(var(--bar-top), color-mix(in srgb, var(--bar-top) 62%, transparent) 55%, transparent); opacity: 0; transition: opacity .25s; pointer-events: none; }
   nav:global(.scrolled) { padding-block: 3px; }
   nav:global(.scrolled)::before { opacity: 1; }
   nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
   nav, .first { max-width: calc(1200px + 4 * var(--gutter)); }
-  .path { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); width: min(500px, 46vw); margin-left: auto; }
-  .path a { display: grid; justify-items: center; align-content: start; min-height: 54px; padding-top: 3px; }
-  /* The moons follow the arc; every label, Resume too, sits on one line. */
-  .path a, .cv { font-size: 13.5px; line-height: 1.3; text-decoration: none; color: var(--sky-text); }
-  .path a svg, .cv svg { width: 18px; height: 18px; overflow: visible; }
-  .path a svg { position: relative; top: var(--drop); transition: transform .3s, filter .3s; }
-  .path circle { fill: var(--bar-top); stroke: var(--edge); stroke-width: .8; }
-  .path a path { fill: #d9d5ca; transition: fill .3s; }
-  .path span, .cv span { margin-top: 11px; }
+  .path { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); width: min(450px, 37vw); margin-left: auto; }
+  .path a { display: grid; justify-items: center; align-content: start; min-height: 60px; }
+  .path a { font-size: 13.5px; line-height: 1.3; text-decoration: none; color: var(--sky-text); }
+  .wire { position: absolute; left: -2%; top: 3px; width: 104%; height: 14px; max-width: none; overflow: visible; fill: none; stroke: #a08a6c; stroke-opacity: .7; stroke-width: 1.200; }
+  .wire path { vector-effect: non-scaling-stroke; }
+  .lamp { position: relative; width: 17px; height: 37px; margin-top: 1px; top: var(--drop); transform-origin: 50% 2px; }
+  .lamp::before, .lamp i { content: ""; position: absolute; inset: 0; background: url(../assets/walk-lantern-night.webp) 100% 0 / 200% 100%; filter: brightness(1.7); }
+  .lamp i { background-position: 0 0; opacity: 0; filter: none; transition: opacity .5s; }
+  .lamp::after { content: ""; position: absolute; left: 50%; top: 60%; width: 58px; height: 58px; margin: -29px; border-radius: 50%; background: radial-gradient(closest-side, #ffc87a80, #ffae5226 45%, transparent); opacity: 0; transition: opacity .5s; }
+  .path a > span:last-child { margin-top: 7px; }
+  .path a:global(.been) .lamp i { opacity: .8; }
+  .path a[aria-current] .lamp i, .path a:hover .lamp i { opacity: 1; }
+  .path a[aria-current] .lamp::after { opacity: 1; } .path a:hover .lamp::after { opacity: .6; }
   .path a:hover, .path a[aria-current] { color: var(--accent); }
-  .path a:hover svg { transform: scale(1.2); }
-  .path a[aria-current] svg { transform: scale(1.35); filter: drop-shadow(0 0 5px var(--accent)); }
-  .path a[aria-current] path { fill: #fff6e0; }
-  .arc { position: absolute; left: 0; top: 0; width: 100%; height: 40px; max-width: none; fill: none; stroke: var(--edge); stroke-opacity: .45; stroke-width: 1; stroke-dasharray: 2 5; }
-  .arc .gone { stroke: var(--accent); stroke-opacity: .9; stroke-width: 1.500; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--at, 0)); }
-  .spark { position: absolute; left: calc(10% + 80% * var(--at, 0)); top: calc(20px - 32px * var(--at, 0) * (1 - var(--at, 0))); width: 5px; height: 5px; margin: -2.500px; border-radius: 50%; background: #fff3d6; box-shadow: 0 0 8px 2px var(--accent); opacity: 0; transition: opacity .3s; }
-  nav:global(.scrolled) .spark { opacity: 1; }
-  .cv { display: grid; justify-items: center; align-content: start; min-height: 54px; margin-left: clamp(6px, 1.4vw, 22px); padding-top: 3px; }
-  .cv svg { position: relative; top: 5px; fill: #d9d5ca; }
-  .cv .lines { fill: none; stroke: #39404c; stroke-width: 1.300; }
-  .cv:hover { color: var(--accent); }
-  /* Slides between midnight and early evening. */
-  #theme { min-height: 44px; margin-left: 22px; padding: 0 2px; border: 0; background: none; }
-  .track { position: relative; display: block; width: 64px; height: 32px; border-radius: 16px; border: 1px solid var(--edge); transition: background-color .35s;
-    background: radial-gradient(circle at 42px 9px, #fff 1px, transparent 1.6px), radial-gradient(circle at 51px 19px, #fffb 1px, transparent 1.5px), radial-gradient(circle at 38px 22px, #fff9 .8px, transparent 1.3px), #0c1626; }
-  .track::after { content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity .35s; background: radial-gradient(ellipse 30px 13px at 12px 33px, #26343c 97%, transparent), radial-gradient(ellipse 30px 10px at 44px 34px, #33454b 97%, transparent), linear-gradient(#2b4163, #6d7086 45%, #f0ab70); }
-  .knob { position: absolute; z-index: 1; left: 1px; top: 1px; width: 28px; height: 28px; border-radius: 50%; transition: transform .35s cubic-bezier(.3, 1.3, .5, 1), box-shadow .35s;
-    background: radial-gradient(circle at 8px 9px, #b9b5aa 2.6px, transparent 3.2px), radial-gradient(circle at 16px 15px, #bfbbb0 3.4px, transparent 4px), radial-gradient(circle at 15px 6px, #c4c0b5 1.6px, transparent 2.2px), #e9e5da; box-shadow: 0 0 8px #d3e0ff88; }
-  [aria-checked=true] .knob { transform: translateX(32px); box-shadow: 0 0 10px #fff3d8; }
-  [aria-checked=true] .track::after { opacity: 1; }
-  /* On shift at midnight, in shades. In the evening it has only just got up. */
-  .knob svg { width: 100%; overflow: visible; transform-origin: 14px 20px; }
-  [aria-checked=true] .woken, .shift { visibility: visible; }
-  .woken, [aria-checked=true] .shift { visibility: hidden; }
-  .shades { fill: #10151f; } .glint { stroke: #8fa6c8; stroke-width: 1; }
-  .line { fill: none; stroke: #2a2d36; stroke-width: 1.500; stroke-linecap: round; }
-  .yawn { fill: #6b3a42; transform-origin: 14px 21px; }
-  .cap { fill: #6f8fc4; } .stripes { fill: none; stroke: #dbe6f7; stroke-width: 1.600; } .brim { fill: none; stroke: #3f5a8c; stroke-width: 3; stroke-linecap: round; } .brim-ball { fill: #ffd27a; }
-  [aria-checked=true] .yawn { animation: yawn 5s ease-in-out infinite; }
-  [aria-checked=true] .knob svg { animation: nod 5s ease-in-out infinite; }
-  #theme:hover .shift { transform: translateY(-1.500px); }
-  @keyframes yawn { 0%, 55%, 100% { transform: scale(.55, .3); } 70%, 85% { transform: none; } }
-  @keyframes nod { 0%, 100% { transform: none; } 40% { transform: rotate(9deg); } 50% { transform: rotate(-3deg); } 75% { transform: rotate(-7deg); } }
-  #moonSays { position: absolute; top: calc(100% + 6px); right: var(--gutter); border-top-right-radius: 4px; }
-  #theme:hover .track { border-color: var(--accent); }
-  @media (prefers-reduced-motion: reduce) { .knob, .track::after { transition: none; } .knob svg, .yawn { animation: none !important; } }
-  .brand { display: flex; align-items: center; min-height: 44px; font: 700 20px/1 var(--font); text-decoration: none; }
+  .path a[aria-current] .lamp { animation: hang 2.6s ease-in-out; } .path a:hover .lamp { animation: hang 1.6s ease-in-out infinite; }
+  @keyframes hang { 0%, 100% { rotate: 0deg; } 18% { rotate: 11deg; } 40% { rotate: -8deg; } 62% { rotate: 5deg; } 82% { rotate: -2deg; } }
+  /* Four on a phone: Study is on the On paper card there. */
+  @media (max-width: 820px) { .path { grid-template-columns: repeat(4, 1fr); } .path a[href='#education'] { display: none; } .lamp { top: var(--drop-4); } }
+  .cv { position: relative; width: 62px; height: 60px; margin-left: clamp(14px, 3.4vw, 58px); padding-top: 12px; text-decoration: none; rotate: -3deg; transform-origin: 50% -30px; transition: rotate .5s cubic-bezier(.3, 2.2, .5, 1); filter: drop-shadow(0 3px 5px #0007); }
+  .cv::before { content: ""; position: absolute; left: 50%; bottom: calc(100% - 13px); height: 70px; border-left: 1px solid #a08a6cb3; }
+  .cv::after { content: ""; position: absolute; left: 50%; top: 5px; width: 7px; height: 15px; margin-left: -3px; border-radius: 2px; background: linear-gradient(90deg, #8a5a34, #c08a56 45%, #8a5a34); box-shadow: inset 0 -5px 0 -4px #4a2c17; }
+  .sheet { display: block; height: 44px; padding: 9px 7px 0; overflow: hidden; background: linear-gradient(225deg, transparent 6px, #cdbb98 6.500px, #e2d3b4 11px, #f3ead6 11.500px); color: #3a2a1c; font: 600 14px/1.15 var(--title); text-align: center; transition: height .45s cubic-bezier(.3, 1.4, .5, 1); }
+  .sheet svg { display: block; width: 100%; margin-top: 4px; fill: none; stroke: #9a8566; stroke-width: 1.500; }
+  .cv:is(:hover, :focus-visible) { rotate: 0deg; } .cv:is(:hover, :focus-visible) .sheet { height: 72px; }
+  #theme { margin-left: clamp(4px, 1.3vw, 22px); }
+  .midnight, .evening { transform-origin: 20px 37px; transition: transform .7s cubic-bezier(.3, 1.2, .5, 1), opacity .3s .1s; }
+  .evening, [aria-checked=true] .midnight { opacity: 0; transform: scaleX(0); } [aria-checked=true] .evening { opacity: 1; transform: none; }
+  .sun { fill: #ffbf73; } .rays { fill: none; stroke: #ffbf73; stroke-width: 2.400; stroke-linecap: round; }
+  @media (prefers-reduced-motion: reduce) { .midnight, .evening { transition: none; } .lamp { animation: none !important; } .cv, .sheet { transition: none; } }
+  .brand { display: flex; align-items: center; min-height: 44px; font: 600 25px/1 var(--title); text-decoration: none; }
   .brand:hover { color: var(--accent); }
   .half { padding-top: 3vh; padding-top: 3svh; }
-  h1 { font-size: clamp(27px, 3.4vw, 54px); }
+  h1 { font-size: clamp(34px, 4.2vw, 66px); }
   /* A little night behind the words, so they read the same over sky, moon or snow. */
-  .first { overflow-x: clip; }
+  .first { overflow-x: clip; padding-bottom: 44px; }
   #words { position: relative; }
   #words::before { content: ""; position: absolute; z-index: -1; inset: -30px -50px -40px; background: var(--bar-top); opacity: .62; filter: blur(26px); border-radius: 60px; pointer-events: none; }
-  .hello { margin-top: 18px; max-width: 52ch; font-size: 16px; color: var(--sky-text); }
+  .hello { margin-top: 18px; max-width: 50ch; font-size: 18px; color: var(--body); }
+  .looking { margin-top: 14px; font-size: 18px; font-weight: 600; color: var(--accent); }
   .hello a { text-decoration-color: var(--accent); }
   .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-  .controls #rainBtn { background: var(--button); border-color: var(--edge); color: var(--ink); }
-  #moonText { width: fit-content; margin: 16px 0 0 -12px; padding: 2px 12px; border-radius: 14px; background: color-mix(in srgb, var(--panel) 82%, transparent); color: var(--sky-text); font-size: 14.5px; }
+  #moonText { width: fit-content; margin-top: 16px; color: var(--sky-text); font-size: 14.5px; text-shadow: 0 0 6px var(--deep), 0 0 12px var(--deep); }
+  .quiet, .quiet:is([aria-expanded=true], :hover):not(:disabled) { padding: 0 6px; border: 0; background: none; color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .35em; } .quiet:hover:not(:disabled) { color: var(--accent); }
   #hood { max-width: 560px; }
   #hood h2 { font-size: clamp(22px, 2.4vw, 32px); }
   #hood p { margin-top: 12px; color: var(--sky-text); }
@@ -150,16 +136,18 @@ const phase = (lit) => `M0-7.500A7.500 7.500 0 0 1 0 7.500A${(7.5 * Math.abs(1 -
   dd { font: 600 19px/1.3 var(--font); font-variant-numeric: tabular-nums; }
   .slide { display: flex; align-items: center; gap: 16px; }
   input { flex: 1; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  @media (max-width: 640px) { .half { padding-top: 0; } #words::before { inset: -20px -20px -14px; opacity: .84; filter: blur(14px); } .hello { font-size: 15px; line-height: 1.55; margin-top: 14px; } #moonText { margin: 12px 0 0; padding: 3px 12px; background: var(--panel); font-size: 13px; } dl { grid-template-columns: repeat(2, auto); } #hood p { font-size: 14.5px; } }
+  @media (max-width: 640px) { .half { padding-top: 0; } #words::before { inset: -20px -20px -14px; opacity: .84; filter: blur(14px); } .hello { font-size: 16.5px; line-height: 1.5; margin-top: 14px; } .looking { margin-top: 10px; font-size: 16.5px; line-height: 1.4; } #moonText { margin: 14px 0 0; padding: 0; border-radius: 12px; background: var(--panel); box-shadow: 0 0 12px 9px var(--panel); font-size: 13px; line-height: 1.3; } dl { grid-template-columns: repeat(2, auto); } #hood p { font-size: 14.5px; } }
   @media (max-width: 640px) and (max-height: 760px) { #words::before { opacity: .88; inset-block: -20px; } .controls { margin-top: 20px; } }
+  @media (max-width: 640px) and (max-height: 700px) { #moonText { display: none; } header { --nav: 126px; } h1 { font-size: 30px; } .hello { margin-top: 10px; font-size: 15px; line-height: 1.42; } .looking { margin-top: 8px; font-size: 15px; } .controls { margin-top: 14px; } } /* a short phone: everything stays clear of the signs */
   @media (max-width: 380px) { .controls { gap: 10px; } .controls button { padding: 0 13px; } }
-  /* Two rows on a phone; once you scroll, only the links stay. */
+  /* Two rows on a phone; past the first screen, only the links stay. */
   @media (max-width: 680px) {
-    header { --nav: 126px; }
-    nav:global(.scrolled) :is(.brand, #theme, .cv, #moonSays) { display: none; }
-    .cv { order: 1; margin-left: auto; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; } .cv svg { top: 0; width: 15px; height: 15px; } .cv span { margin: 0; } #theme { order: 1; margin-left: 16px; }
+    header { --nav: 138px; }
+    nav:global(.scrolled) :is(.brand, #theme, .cv) { display: none; }
+    nav:global(.scrolled) .path { width: calc(100% - 44px); margin: 0; }
+    .cv { order: 1; margin-left: auto; margin-right: 8px; } #theme { order: 1; margin-left: 2px; }
     .path { order: 2; width: 100%; }
-    .path a { font-size: 13px; }
+    .path a { font-size: 12px; letter-spacing: -.01em; }
   }
-  @media (max-width: 380px) { .path a { font-size: 12.5px; } }
+  @media (max-width: 380px) { .path a { font-size: 11px; } .brand { font-size: 22px; } }
 </style>

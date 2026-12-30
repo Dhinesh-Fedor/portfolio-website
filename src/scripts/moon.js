@@ -288,6 +288,8 @@ $('hoodBtn').addEventListener('click', () => {
   $('hoodBtn').textContent = underneath ? 'Cover it back up' : 'Look underneath';
   repaint();
 });
+// It belongs to the first screen: once you have left, the moon is covered again.
+addEventListener('settled', () => { if (underneath && !document.documentElement.classList.contains('home')) $('hoodBtn').click(); });
 $('age').addEventListener('input', (e) => { growing = 0; age = +e.target.value; tonight = false; repaint(); });
 $('tonight').addEventListener('click', () => { age = ageNow(); tonight = true; $('age').value = age; repaint(); });
 
@@ -316,7 +318,14 @@ canvas.addEventListener('keydown', (e) => {
 });
 
 addEventListener('themechange', repaint);
-addEventListener('weather', () => { repaint(); wake(); });
+// As you swipe it waxes, a few times a second; without a graphics chip, once you have stopped.
+let nudge;
+addEventListener('weather', () => {
+  wake();
+  if (!chip) clearTimeout(nudge); else if (nudge) return;
+  if (!ready || growing || Math.abs(waxed() - shown) < .04) return;
+  nudge = setTimeout(() => { nudge = undefined; repaint(); }, chip ? 60 : 260);
+});
 
 $('age').value = age;
 buildSurface().then(() => {

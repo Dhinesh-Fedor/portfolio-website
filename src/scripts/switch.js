@@ -12,7 +12,7 @@ export const flick = async (on) => {
   clearTimeout(closing);
   closing = setTimeout(() => { ctx?.close(); ctx = clicks = undefined; }, 4000);
   const mine = (ctx ??= new AudioContext());
-  mine.resume();
+  mine.resume().catch(() => {});
   const bytes = await file;
   if (!bytes || mine !== ctx) return;
   clicks ??= mine.decodeAudioData(bytes.slice(0));

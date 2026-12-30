@@ -31,4 +31,5 @@ const others = ['Computer B', 'Computer C', 'Computer D'];
   dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
   dt { font-size: 14px; color: var(--soft); }
   dd { font-size: 24px; }
+  @media (max-width: 820px), (max-height: 700px) { li { min-height: 44px; padding-block: 2px; } li button { min-height: 38px; } ul { gap: 4px; margin-top: 8px; } .say { margin-top: 8px; } dl { margin-top: 4px; } dd { font-size: 19px; line-height: 1.2; } }
 </style>

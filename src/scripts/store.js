@@ -1,3 +1,6 @@
+import { strike } from './storm.js';
+
+const page = document.documentElement;
 const root = document.getElementById('store');
 const find = (s) => root.querySelector(s);
 const [form, input, reply, crash] = ['form', '#cmd', '.reply', '.crash'].map(find);
@@ -55,6 +58,7 @@ crash.addEventListener('click', () => {
   down = !down;
   if (down) {
     memory.clear();
+    strike('near', page.classList.contains('raining')); // the power goes, and takes the lamps with it
     reply.textContent = 'Memory is gone. The log isn’t.';
   } else {
     for (const line of log) {
@@ -67,6 +71,7 @@ crash.addEventListener('click', () => {
   run.disabled = down;
   crash.textContent = down ? 'Restart' : 'Crash it';
   root.classList.toggle('down', down);
+  page.classList.toggle('power-cut', down);
   render();
 });
 

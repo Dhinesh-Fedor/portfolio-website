@@ -1,0 +1,7 @@
+---
+import Home from '../../components/Home.astro';
+import { pairs } from '../../data/pairs.js';
+
+export const getStaticPaths = () => pairs.map((p) => ({ params: { slug: p.slug } }));
+---
+<Home open={Astro.params.slug} />

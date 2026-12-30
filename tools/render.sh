@@ -1,5 +1,5 @@
 #!/bin/sh
-# Renders the scenery into src/assets. Needs a C compiler and ImageMagick. Takes about two minutes.
+# Renders the scenery into src/assets. Needs a C compiler and ImageMagick. Takes about a quarter of an hour, most of it the walkers.
 set -e
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
@@ -34,9 +34,27 @@ room() {
     magick "$tmp/sit-$k.pam" "$tmp/tail-$k.pam" "$tmp/nap-$k.pam" -crop 300x300+117+272 +repage +append -quality 88 -define webp:use-sharp-yuv=1 "src/assets/cat-$k.webp"
   done
 }
-# "place" or "room" does only that one
+pets() {
+  cc -O3 -march=native -ffast-math -pthread tools/pets.c -o "$tmp/pets" -lm
+  for t in night dusk; do for who in ${2:-person cat dog umbrella person-dry lantern}; do
+    case $who in
+      lantern) sheet walk "-crop 240x200 +repage -gravity center -crop 92x200+0+0 +repage +append";;
+      umbrella) sheet walk "";;
+      *) sheet walk "" 0 80; sheet more "" 80 40;; # what every visit needs, and what can come later
+    esac
+  done; done
+}
+# Twice: avif is a third lighter, and webp is for browsers that don't know it.
+sheet() {
+  "$tmp/pets" $who $t "${SAMPLES:-14}" "$tmp/$who.pam" $3 $4
+  magick "$tmp/$who.pam" $2 -quality 76 -define webp:method=6 -define webp:use-sharp-yuv=1 "src/assets/$1-$who-$t.webp"
+  magick "$tmp/$who.pam" $2 -quality 50 -define heic:speed=3 "src/assets/$1-$who-$t.avif"
+}
+# "place", "room" or "pets" does only that one
+if [ "$1" = pets ]; then pets pets "$2"; exit; fi
 if [ "$1" != room ]; then
   one night & a=$!; one dusk & b=$!; cloud night & c=$!; cloud dusk & d=$!
   wait $a; wait $b; wait $c; wait $d
 fi
 if [ "$1" != place ]; then room; fi
+if [ -z "$1" ]; then pets; fi

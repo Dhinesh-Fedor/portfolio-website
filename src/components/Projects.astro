@@ -1,0 +1,65 @@
+---
+// Inside the windows: one page for each project. They are all here from the start, so going in is instant
+// and the rain never stops, and each has a real address of its own (see pages/work).
+import { pairs } from '../data/pairs.js';
+import Elf from './demos/Elf.astro';
+import Race from './demos/Race.astro';
+import Store from './demos/Store.astro';
+import Lan from './demos/Lan.astro';
+
+const demos = { elf: Elf, race: Race, store: Store, lan: Lan };
+---
+<div id="projects" class="deck">
+  {pairs.map((p) => {
+    const Demo = demos[p.demo];
+    return (
+      <article class="band project" data-slug={p.slug} data-name={p.name} data-sign={p.sign}>
+        <div class="wrap">
+          <div class="tell">
+            <div class="leaf" data-tab="The story">
+              <h2>{p.question}</h2>
+              <p class="name"><b>{p.name}</b> <span>{p.tech}</span></p>
+              <p class="proof">{p.proof}</p>
+              <p>{p.text}</p>
+            </div>
+            <div class="leaf" data-tab="What broke">
+              <h3>What broke</h3>
+              <p>{p.broke}</p>
+              <a class="go" href={p.href} aria-label={`${p.name}: see the code on GitHub`}>See the code</a>
+            </div>
+          </div>
+          <div class="leaf" data-tab="Try it"><div class="frame"><h3>Try it</h3><Demo /></div></div>
+        </div>
+      </article>
+    );
+  })}
+</div>
+<div id="glow" aria-hidden="true"></div>
+
+<script>import '../scripts/project.js';</script>
+
+<style>
+  #projects { position: fixed; inset: 0; z-index: 3; visibility: hidden; }
+  :global(.open) #projects { visibility: visible; }
+  @media (min-width: 821px) {
+    .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: var(--cols); align-items: center; }
+    .leaf { display: block; }
+  }
+  .band p { margin-top: 12px; }
+  .band .name { margin-top: 18px; color: var(--ink); } .name b { font-size: 21px; } .name span { margin-left: 10px; color: var(--soft); }
+  .band .proof { margin-top: 2px; color: var(--ink); font-weight: 600; }
+  .tell h3 { margin-top: 24px; } .band h3 + p { margin-top: 6px; }
+  .go { margin-top: 20px; }
+  /* What it does is on the table, in the light, in the same window you came in by. */
+  .frame { position: relative; margin-bottom: 14px; padding: 14px clamp(14px, 1.600vw, 24px) 16px; border: 9px solid var(--timber); border-radius: 4px; background: var(--deep); box-shadow: 0 0 34px #ffb45e30; transition: box-shadow .3s; }
+  :global(.power-cut) .frame { box-shadow: none; }
+  .frame::after { content: ""; position: absolute; left: -20px; right: -20px; bottom: -20px; height: 12px; border-radius: 3px; background: var(--sill); }
+  .frame h3 { color: var(--accent); margin-bottom: 8px; }
+  #glow { position: fixed; z-index: 4; visibility: hidden; transform-origin: 0 0; border-radius: 34px; background: radial-gradient(closest-side, #e8ab62, #9a5f30 55%, transparent); pointer-events: none; }
+  @media (min-width: 821px) and (max-height: 840px) { .band p { margin-top: 8px; } .band .name { margin-top: 12px; } .tell h3 { margin-top: 14px; } .go { margin-top: 14px; } }
+  @media (max-width: 820px) { .band .name { margin-top: 12px; } .name b { font-size: 18px; } .name span { margin-left: 6px; } .tell h3 { margin-top: 0; font-size: 26px; color: var(--accent); } .band p { margin-top: 9px; } .frame { margin: 0 4px 12px; padding: 10px 12px 12px; border-width: 7px; } .frame::after { left: -13px; right: -13px; bottom: -16px; height: 9px; } }
+</style>
+<style is:global>
+  .band .demo .note { margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: var(--soft); }
+  .demo label { display: block; font-size: 15px; margin-bottom: 8px; }
+</style>

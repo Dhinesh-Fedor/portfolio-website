@@ -1,12 +1,10 @@
 export const about = {
   title: 'Does the sky change, or do I?',
   text: [
-    'I enjoy finding out how things work under the hood. I’ve been like that since I was a kid.',
-    'I also look at the sky a lot. When I’m gloomy, the clear sky turns cloudy. When I’m at my lowest, it rains. I don’t know if the sky is changing, or if I only notice it on those days.',
-    'Then I see the moon. It’s uneven, it has scars, and even its light isn’t its own. It still shines. I like that about it.',
-    'Music is something else I can’t explain. I listen to Western classical, Carnatic, and the fusions where the two meet, but it’s the violin that gets me every time.',
-    'And then there’s Paganini. One man with a violin, and people were so sure nobody could play like that, they said he’d made a deal with the devil. Touch the violin in my room and you’ll hear why.',
-    'I can take a machine apart and find the reason it works. When I look for the reason behind what I feel, I only find another question. Maybe some things aren’t there to be solved.',
+    'I enjoy finding out how things work under the hood. I’ve been like that since I was a kid. But there are things I can’t take apart.',
+    'The sky is one. When I’m gloomy, it turns cloudy. When I’m at my lowest, it rains. I don’t know if the sky is changing, or if I only notice it on those days. Then I see the moon. It’s uneven, it has scars, and even its light isn’t its own. It still shines. I like that about it.',
+    'Music is another. I listen to Western classical, Carnatic, and the fusions where the two meet, but it’s the violin that gets me every time. I love listening to Paganini’s caprices. He played so well that people said he’d made a deal with the devil. Touch the violin in my room and you’ll hear why.',
+    'With a machine, I can find the reason it works. When I look for the reason behind what I feel, I only find another question. Maybe some things aren’t there to be solved.',
   ],
 };
 
@@ -60,18 +58,3 @@ export const hobbies = [
   { name: 'Philosophy', verdict: 'Philosophy. I ask “why” a lot anyway.' },
   { name: 'More books', verdict: 'More books. Hard to go wrong with that.' },
 ];
-
-export const openQuestions = {
-  machines: [
-    'How does virtual memory become physical memory?',
-    'What does the kernel really do during a TCP connection?',
-    'How do computers coordinate when everything happens at once?',
-    'How do distributed systems stay consistent?',
-  ],
-  people: [
-    'If I can’t explain a feeling, have I still understood it?',
-    'What’s the difference between knowing someone and truly understanding them?',
-    'Why do people see the same situation so differently?',
-    'What do I genuinely enjoy doing?',
-  ],
-};

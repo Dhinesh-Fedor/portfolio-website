@@ -29,10 +29,15 @@ const stars = Array.from({ length: 90 }, () => ({
 
 <style>
   #sky { position: fixed; inset: 0; z-index: 0; overflow: hidden; contain: strict; background: var(--sky); }
+  /* Out of focus behind a card, sharp again when there is none. The land has its own soft copies (see Scenery.astro),
+     because blurring the whole screen as it moves is far too much work. */
+  #sky:global(.soft) #moon { filter: blur(4px); }
+  #sky:global(.soft) .stars { opacity: calc(var(--stars) * .4); }
   /* Dusk is dimmed a little while you read. */
-  #sky::after { content: ""; position: absolute; inset: 0; background: var(--read); opacity: var(--away, 0); pointer-events: none; }
+  .moon, .clouds, .land { will-change: transform, opacity; }
+  #sky::after { --away: inherit; content: ""; position: absolute; inset: 0; background: var(--read); opacity: var(--away, 0); pointer-events: none; }
   #sky > * { position: absolute; inset: 0; pointer-events: none; }
-  #rain { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; opacity: 0; transition: opacity 1.4s; }
+  #rain { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; /* behind the cards, so it never crosses the words */ opacity: 0; transition: opacity 1.4s; }
   #rain:global(.on) { opacity: 1; }
 
   .veil { background: #05080a; opacity: 0; visibility: hidden; transition: opacity 1.6s, visibility 1.6s; }

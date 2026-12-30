@@ -3,7 +3,7 @@ import { site } from '../data/site.js';
 import { asset } from '../lib/asset.js';
 import { closing } from '../data/thoughts.js';
 ---
-<!-- The same view as the first screen, still in the rain, but the clouds have parted: the moon is full and the cat has come out. -->
+<!-- The same view as the first screen, still in the rain, but the clouds have parted: the moon is full and the lantern is out. -->
 <footer id="contact">
   <div class="first wrap">
     <div class="half">
@@ -14,13 +14,13 @@ import { closing } from '../data/thoughts.js';
         <li><a href={asset(site.resume)}>Resume</a></li>
         {site.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
-      <button id="again" type="button">Back to the beginning</button>
+      <button id="again" class="plank" type="button">Back to the beginning</button>
       <details>
         <summary>Sound credits</summary>
         <p>
           <a href="https://archive.org/details/Paganini_Caprice24">Violin</a> recorded at Queen Mary University of London,{' '}
           <a href="https://commons.wikimedia.org/wiki/File:Rain_against_the_window.ogg">rain</a> by Cori Samuel,{' '}
-          <a href="https://opengameart.org/content/cat-purr-meow">purr and meow</a> from Kerzoven’s cat, <a href="https://opengameart.org/content/light-switch-turn-on-and-off-sfx-0">lamp switch</a> by FunnyDude, thunder by WuxiaScrub and <a href="https://opengameart.org/content/thunder-very-close-rain-01">InspectorJ</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>),{' '}
+          <a href="https://opengameart.org/content/cat-purr-meow">purr and meow</a> from Kerzoven’s cat, <a href="https://commons.wikimedia.org/wiki/File:Barking_of_a_dog.ogg">bark</a> by Amada44, trimmed (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), <a href="https://opengameart.org/content/light-switch-turn-on-and-off-sfx-0">lamp switch</a> by FunnyDude, thunder by WuxiaScrub and <a href="https://opengameart.org/content/thunder-very-close-rain-01">InspectorJ</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>),{' '}
           <a href="https://opengameart.org/content/single-key-press-sounds">keys</a> by eklee and qubodup, trimmed (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>)
         </p>
       </details>
@@ -29,16 +29,21 @@ import { closing } from '../data/thoughts.js';
 </footer>
 
 <style>
-  footer { padding-top: 60px; min-height: 100vh; min-height: 100svh; }
-  .half { padding-top: 5vh; padding-top: 5svh; }
-  h2 { font-size: clamp(26px, 3.3vw, 46px); }
-  h2 span { display: block; margin-top: .3em; color: var(--sky-text); }
-  .half > p { margin-top: 22px; max-width: 52ch; color: var(--sky-text); }
+  footer { padding-top: 60px; }
+  .half { padding-top: 12px; }
+  @media (min-width: 641px) and (min-height: 740px) { footer { padding-top: 84px; } .half { padding-top: 3svh; } } /* starts where the first screen does */
+  h2 { font-size: clamp(31px, 3.8vw, 56px); }
+  h2 span { display: block; margin-top: .2em; color: var(--accent); }
+  .half > p { margin-top: 22px; max-width: 52ch; color: var(--body); }
   ul { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 12px 0 16px; }
   li a { display: flex; align-items: center; min-height: 46px; font-size: 16px; text-decoration-color: var(--accent); overflow-wrap: anywhere; }
   details { margin-top: 10px; max-width: 60ch; font-size: 13px; color: var(--sky-text); }
-  summary { display: inline-flex; align-items: center; min-height: 40px; cursor: pointer; }
-  details[open] { padding: 4px 16px 14px; border-radius: 12px; background: var(--panel); }
-  @media (min-width: 641px) and (max-height: 820px) { .half { padding-top: 2svh; } h2 { font-size: clamp(24px, 2.8vw, 38px); } .half > p { margin-top: 16px; } ul { margin: 6px 0 10px; } details { margin-top: 4px; } }
+  summary { display: inline-flex; align-items: center; min-height: 32px; margin-left: -12px; padding: 0 12px; text-shadow: 0 0 6px var(--deep), 0 0 12px var(--deep); cursor: pointer; }
+  details { position: relative; }
+  /* Opens over the page, not below it, so the page stays the size it is. */
+  details p { position: absolute; z-index: 2; bottom: calc(100% + 8px); left: -12px; right: 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--deep); line-height: 1.6; }
+  @media (min-width: 641px) and (max-height: 820px) { h2 { font-size: clamp(31px, 3.4vw, 46px); } .first { padding-bottom: 16px; } .half > p { margin-top: 16px; } ul { margin: 6px 0 10px; } details { margin-top: 4px; } }
+  @media (min-width: 641px) and (max-height: 700px) { h2 { font-size: 34px; } }
+  @media (max-width: 640px) and (max-height: 760px) { .first { padding-bottom: 70px; } }
   @media (max-width: 640px) { .half { padding-top: 0; } .half > p { margin-top: 14px; } details { margin-top: 0; } }
 </style>

@@ -1,0 +1,59 @@
+---
+// What is going on behind each lit window: the idea of the project, as a small scene. It moves when you come close.
+// elf: a program is carried from its file into memory. race: three messages, one road each.
+// store: a store and its key; the lights go out and it still remembers. lan: a file passed between equals, with nobody in the middle.
+const { of } = Astro.props;
+const computers = [[80, 24], [34, 78], [126, 78]];
+const lanes = [['fast', 28, 98], ['mid', 55, 66], ['slow', 82, 38]];
+---
+<svg class={`scene ${of}`} viewBox="0 0 160 110" aria-hidden="true">
+  {of === 'elf' && <g>
+    <path class="cream" d="M20 24a4 4 0 0 1 4-4h24l14 14v48a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4z" /><path class="amber" d="M48 20l14 14H51a3 3 0 0 1-3-3z" />
+    <path class="ink" d="M36 47l-7 7 7 7M46 47l7 7-7 7" /><path class="ink thin" d="M28 72h26" />
+    <path class="wire" d="M70 54h14m-6-6l6 6-6 6" />
+    <rect class="shelf" x="94" y="12" width="48" height="86" rx="5" />
+    <rect class="block amber" x="99" y="17" width="38" height="14" rx="2.500" /><rect class="block brown" x="99" y="35" width="38" height="18" rx="2.500" /><rect class="block amber" x="99" y="57" width="38" height="14" rx="2.500" /><rect class="block cream" x="99" y="75" width="38" height="18" rx="2.500" />
+  </g>}
+  {of === 'race' && <g>
+    <path class="road" d="M14 41h132M14 68h132M14 95h132" />
+    <path class="flag cream" d="M136 14h5v5h-5zM141 19h5v5h-5zM136 24h5v5h-5zM141 29h5v5h-5zM136 34h5v5h-5zM141 39h5v5h-5zM136 44h5v5h-5zM141 49h5v5h-5zM136 54h5v5h-5zM141 59h5v5h-5zM136 64h5v5h-5zM141 69h5v5h-5zM136 74h5v5h-5zM141 79h5v5h-5zM136 84h5v5h-5zM141 89h5v5h-5z" />
+    {lanes.map(([name, y, x], i) => <g class={`letter ${name}`}><path class="trail" d={`M${x - 6} ${y - 4}h-${[34, 20, 9][i]}M${x - 6} ${y + 4}h-${[24, 13, 5][i]}`} /><rect class={i ? 'amber' : 'cream'} x={x} y={y - 9} width="27" height="18" rx="2.500" /><path class="ink thin" d={`M${x + 2} ${y - 6}l11.500 8 11.500-8`} /></g>)}
+  </g>}
+  {of === 'store' && <g>
+    {[70, 46, 22].map((y, i) => <g class="disk"><path class="brown" d={`M28 ${y}v14c0 12 64 12 64 0V${y}z`} /><ellipse class={i === 2 ? 'cream' : 'amber'} cx="60" cy={y} rx="32" ry="9.500" /><circle class="lamp" cx="82" cy={y + 14} r="2.400" /></g>)}
+    <g class="key"><path class="edge" d="M118 32a13 13 0 0 1 4.500 25.200V90h10M122.500 80h8M113.500 57.200A13 13 0 0 1 118 32" /><path class="gold" d="M118 32a13 13 0 0 1 4.500 25.200V90h10M122.500 80h8M118 32a13 13 0 1 0 4.500 25.200" /></g>
+  </g>}
+  {of === 'lan' && <g>
+    <path class="wire" d="M66 40L46 62M94 40l20 22M58 82h44" />
+    {computers.map(([x, y], i) => <g class={`computer c${i}`}><rect class="brown" x={x - 23} y={y - 16} width="46" height="31" rx="3.500" /><rect class="screen" x={x - 19.5} y={y - 12.500} width="39" height="24" rx="1.500" /><path class="stand" d={`M${x - 11} ${y + 19}h22`} /><g class="file"><path class="cream" d={`M${x - 6} ${y - 9}h8l5 5v13h-13z`} /><path class="ink thin" d={`M${x - 3} ${y + 1}l2.500 2.800 4.500-5`} /></g></g>)}
+  </g>}
+</svg>
+
+<style>
+  .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cream { fill: #ffecc6; } .amber { fill: #eaa652; } .brown { fill: #7d4a24; }
+  .ink, .wire, .road, .trail, .stand, .gold, .edge { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .ink { stroke: #4a270f; stroke-width: 3; } .thin { stroke-width: 2.200; }
+  .wire { stroke: #ffd79a; stroke-width: 2.600; } .road { stroke: #ffd79a; stroke-opacity: .28; stroke-width: 1.600; }
+  .trail { stroke: #ffd79a; stroke-opacity: .7; stroke-width: 2.200; } .stand { stroke: #7d4a24; stroke-width: 4; }
+  .flag { opacity: .55; }
+  .shelf { fill: #1d0f07b0; stroke: #ffd79a66; stroke-width: 1.200; }
+  .lamp { fill: #ffecc6; } .screen { fill: #2a170b; }
+  .edge { stroke: #2a170b; stroke-width: 11; } .gold { stroke: #ffd88f; stroke-width: 5.500; }
+  .c1 .file, .c2 .file { opacity: .16; transition: opacity .3s; }
+  :global(a:is(:hover, :focus-visible)) .block { animation: drop .6s cubic-bezier(.3, 1.2, .5, 1) backwards; }
+  .block:nth-of-type(4) { animation-delay: .12s !important; } .block:nth-of-type(3) { animation-delay: .24s !important; } .block:nth-of-type(2) { animation-delay: .36s !important; }
+  :global(a:is(:hover, :focus-visible)) .letter { animation: run .6s cubic-bezier(.3, 0, .3, 1) backwards; }
+  .mid { animation-duration: 1.500s !important; } .slow { animation-duration: 2.400s !important; }
+  :global(a:is(:hover, :focus-visible)) .disk { animation: out 1.600s; }
+  :global(a:is(:hover, :focus-visible)) .key { animation: turn 1.600s; }
+  .key { transform-box: fill-box; transform-origin: 50% 25%; }
+  :global(a:is(:hover, :focus-visible)) :is(.c1, .c2) .file { animation: arrive .45s .15s cubic-bezier(.3, 1.4, .5, 1) both; }
+  :global(a:is(:hover, :focus-visible)) .c2 .file { animation-delay: .5s; }
+  @keyframes drop { from { transform: translateX(-46px) scale(.8); opacity: 0; } }
+  @keyframes run { from { transform: translateX(-90px); } }
+  @keyframes out { 0%, 100% { opacity: 1; } 12%, 48% { opacity: .18; } 62% { opacity: 1; } }
+  @keyframes turn { 0%, 45%, 100% { transform: none; } 62%, 78% { transform: rotate(-24deg); } }
+  @keyframes arrive { from { opacity: .16; transform: translateY(-9px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .scene * { animation: none !important; } }
+</style>

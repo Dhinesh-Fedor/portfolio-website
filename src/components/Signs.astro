@@ -1,0 +1,43 @@
+<button id="back" class="sign" type="button" data-fade><b></b></button>
+<button id="next" class="sign" type="button" data-fade><b></b></button>
+<!-- Stands in the grass on the first screen and fades with it. The little board under it says how. -->
+<button id="meet" class="sign" type="button" aria-label="Walk with me: go to Me" data-fade><b>Walk with me</b><i></i></button>
+
+<script>import '../scripts/signs.js';</script>
+
+<style>
+  /* Signposts: a carved board nailed to a post, warm from the lantern, planted in the grass. */
+  .sign { position: fixed; z-index: 5; bottom: 0; width: 104px; height: 150px; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; pointer-events: none; /* only the board is pressed, not the air beside the post */ transition: opacity .3s, visibility .3s; }
+  #back { left: var(--edge-x); } #next { right: var(--edge-x); }
+  .sign:global(.gone) { opacity: 0; visibility: hidden; }
+  .sign::before { content: ""; position: absolute; z-index: -2; top: -9px; bottom: 0; width: 11px; border-radius: 4px 4px 0 0; background: linear-gradient(90deg, #ffcf9a30, transparent 35%, #0007), #5b3a22; }
+  .sign::after { content: ""; position: absolute; z-index: -1; bottom: 0; width: 34px; height: 13px; margin: 0 -12px; background: linear-gradient(var(--blade), #0d140c); clip-path: polygon(0 100%, 8% 45%, 16% 80%, 24% 15%, 33% 75%, 42% 30%, 50% 78%, 60% 0, 68% 72%, 78% 35%, 86% 78%, 94% 50%, 100% 100%); }
+  #back:is(::before, ::after) { left: 24px; } #next:is(::before, ::after) { right: 24px; }
+  b { position: absolute; inset: 0 0 auto; pointer-events: auto; display: grid; place-items: center; min-height: 46px; padding: 3px 19px 4px 12px; white-space: nowrap; color: var(--carved); font: 600 17px/1.05 var(--title); text-shadow: 0 -1px 1px #1a0d05cc, 0 1px 0 #ffd9a026; transform-origin: 78% 50%; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), color .2s; }
+  #back b { padding: 3px 12px 4px 19px; transform-origin: 22% 50%; }
+  b::before { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: polygon(1% 3%, 40% 0, calc(100% - 15px) 2%, 100% 50%, calc(100% - 15px) 98%, 55% 100%, 0 97%);
+    background: radial-gradient(circle at 6px 22%, #1a0d05 1.500px, transparent 2.300px), linear-gradient(#ffd9a052, transparent 3px calc(100% - 4px), #1a0d0599), linear-gradient(var(--tint), var(--tint)), url(../assets/wood-dusk.webp) 0 50% / 125% 115%; }
+  #back b::before { transform: scaleX(-1); }
+  .sign:hover b { color: #fff3d6; }
+  #next:hover b, #meet:hover b { transform: rotate(-3deg) translateX(3px); } #back:hover b { transform: rotate(3deg) translateX(-3px); }
+  .sign:active b { transform: scale(.96) !important; }
+  /* Hung from the board by two bits of string. */
+  i { position: absolute; top: 60px; left: 22px; padding: 5px 13px 6px; border-radius: 2px; background: linear-gradient(#ffd9a030, transparent 2px), linear-gradient(var(--tint), var(--tint)), url(../assets/wood-dusk.webp) 0 0 / 160% 160%; color: var(--carved); font: 600 13px/1.1 var(--font); text-shadow: 0 1px 1px #1a0d05cc; pointer-events: auto; transform-origin: 50% -14px; animation: hang 4s ease-in-out infinite; }
+  i::before { content: ""; position: absolute; left: 14px; right: 14px; top: -14px; height: 14px; border: solid #c9a878; border-width: 0 1px; }
+  @keyframes hang { 0%, 100% { transform: rotate(-2.500deg); } 50% { transform: rotate(2.500deg); } }
+  #meet { right: 5vw; width: 178px; height: 138px; opacity: calc(1 - 1.6 * var(--away, 0)); transition: none; }
+  #meet:is(::before, ::after) { right: 42px; }
+  #meet b { min-height: 52px; font-size: 22px; }
+  :global(html:not(.home)) #meet, :global(.intro) #meet { visibility: hidden; }
+  :global(.intro) #meet { opacity: 0; }
+  @media (max-width: 820px) {
+    #back, #next { width: 98px; height: 60px; } #back { left: 8px; } #next { right: 8px; }
+    b { min-height: 42px; font-size: 16px; }
+    /* On the other side, clear of the one by the house. */
+    #meet { left: 10px; right: auto; width: 132px; height: 96px; } #meet:is(::before, ::after) { right: 30px; }
+    #meet b { min-height: 44px; font-size: 18px; } i { top: 55px; left: 14px; padding: 4px 10px 5px; }
+  }
+  @media (max-width: 640px) { #meet { width: 118px; } #meet b { font-size: 17px; white-space: normal; text-wrap: balance; } }
+  @media (max-width: 640px) and (max-height: 760px) { #meet { height: 82px; } #meet b { min-height: 40px; font-size: 16px; } i { top: 49px; padding: 2px 9px 3px; } i::before { top: -10px; height: 10px; } }
+  @media (prefers-reduced-motion: reduce) { b { transition: none; } i { animation: none; } }
+</style>

@@ -90,7 +90,7 @@ import dusk from '../assets/window-dusk.webp';
       </g>
     </svg>
   </div>
-  <p id="roomSays" aria-live="polite">Come in. You can touch things.</p>
+  <p id="roomSays" aria-live="polite">My room. You can touch things.</p>
 </div>
 
 <script>
@@ -111,12 +111,12 @@ import dusk from '../assets/window-dusk.webp';
   :global([data-theme=light]) .near .unlit { background-image: url(../assets/room-dusk-off.webp); }
   /* One strip holds the cat sitting, its tail, and the cat asleep. */
   .stage > .fur { left: 11.7%; top: 34.738%; width: 30%; height: 38.314%; pointer-events: none; transform-origin: 42% 58%; }
-  .fur { background: url(../assets/cat-night.webp) var(--at) 0 / 300% 100%; }
-  .fur i { position: absolute; inset: 0; background: var(--at) 0 / 300% 100%; }
+  .fur { background: url(../assets/cat-night.webp) var(--pose) 0 / 300% 100%; }
+  .fur i { position: absolute; inset: 0; background: var(--pose) 0 / 300% 100%; }
   .near .fur i { background-image: url(../assets/cat-night-off.webp); }
   :global([data-theme=light]) .fur { background-image: url(../assets/cat-dusk.webp); }
   :global([data-theme=light]) .near .fur i { background-image: url(../assets/cat-dusk-off.webp); }
-  .sitting { --at: 0%; } .hanging { --at: 50%; } .sleeping { --at: 100%; }
+  .sitting { --pose: 0%; } .hanging { --pose: 50%; } .sleeping { --pose: 100%; }
   .unlit, .fur i { opacity: 0; transition: opacity .25s; }
   .off .unlit, .off .fur i { opacity: 1; }
   .things > g { transition: filter .25s; }

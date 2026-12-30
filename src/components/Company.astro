@@ -1,0 +1,85 @@
+---
+// The one with the lantern, and the two who follow. The words of each part are simply what the light shows you,
+// so there are no boxes. The pictures are drawn by tools/pets.c, in the same way as the cat in the room.
+// "early" is what every visit needs, "more" comes once the page has settled, and "spare" is for when the rain is stopped.
+---
+<div id="light" aria-hidden="true"><div class="dark"></div><div class="glow"></div></div>
+<div id="company" data-fade>
+  <div id="umbrella" class="gone" aria-hidden="true"></div>
+  <button id="dog" class="pet" type="button" aria-label="The dog"><i class="fig"><i class="early"></i><i class="more"></i></i></button>
+  <button id="follower" class="pet" type="button" aria-label="The cat that follows you"><i class="fig"><i class="early"></i><i class="more"></i></i></button>
+  <div id="you"><div class="body" aria-hidden="true"><i class="fig"><i class="early"></i><i class="more"></i><i class="spare early"></i><i class="spare more"></i></i><i class="moth"><i></i></i><i class="moth"><i></i></i><div id="lantern"><i class="halo"></i><i class="out"></i><i class="lit"></i></div></div><button id="hello" type="button" aria-label="Say hello"></button></div>
+</div>
+
+<script>import '../scripts/walk.js';</script>
+
+<style>
+  #light { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; contain: strict; }
+  #light > div { position: absolute; will-change: transform, opacity; }
+  /* Night gathers behind the words, with no edge anywhere. */
+  .dark { inset: -6%; opacity: var(--away, 0); background: radial-gradient(ellipse 60% 62% at 50% 47%, var(--air), var(--air) 58%, transparent); }
+  /* Lamplight, low and wide, from where the lantern stands. walk.js moves it, and closes it down to a flame between stops. */
+  .glow { left: 0; bottom: 0; width: 150vmax; height: 118vh; margin-left: -75vmax; transform-origin: 50% 100%; opacity: 0; background: radial-gradient(ellipse 50% 95% at 50% 97%, #ffb45e4d, #ffa64a26 28%, #ff9c3d12 56%, transparent); }
+
+  #company { --tall: clamp(44px, 6.6svh, 78px); --big: calc(var(--tall) * 1.6); position: fixed; z-index: 4; left: 0; right: 0; bottom: 6px; height: 0; pointer-events: none; }
+  .pet, #you { position: absolute; left: 0; bottom: 0; height: var(--tall); will-change: transform; }
+  .pet { width: calc(var(--tall) * 1.2); min-height: 0; margin-left: calc(var(--tall) * -.6); padding: 0; border: 0; border-radius: 0; background: none; color: var(--accent); pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+  #follower { height: calc(var(--tall) * .86); width: calc(var(--tall) * .8); margin-left: calc(var(--tall) * -.4); }
+  /* A figure is exactly as big as its picture, and --unit is one of the units they are drawn in (see tools/pets.c). */
+  .fig { position: absolute; bottom: 0; pointer-events: none; transition: filter 1.2s; }
+  .fig i { position: absolute; inset: 0; background: 0 0 / 800% 1000%; }
+  .fig .more { background-size: 800% 500%; visibility: hidden; }
+  .fig .spare { visibility: hidden; }
+  #dog .fig { --unit: calc(var(--tall) * .8467); left: calc(50% - var(--unit) * .68); width: calc(var(--unit) * 1.336); height: calc(var(--unit) * 1.136); transform-origin: 50.9% 95%; }
+  #follower .fig { --unit: calc(var(--tall) * .728); left: calc(50% - var(--unit) * .832); width: calc(var(--unit) * 1.488); height: calc(var(--unit) * 1.136); transform-origin: 55.9% 95%; }
+  #you .fig { --unit: calc(var(--big) / 1.5); left: calc(50% - var(--unit) * .58); width: calc(var(--unit) * 1.00667); height: calc(var(--unit) * 1.52); }
+  #dog .early { background-image: url(../assets/walk-dog-night.webp); background-image: image-set(url(../assets/walk-dog-night.avif) type('image/avif'), url(../assets/walk-dog-night.webp) type('image/webp')); }
+  #company:global(.later) #dog .more { background-image: url(../assets/more-dog-night.webp); background-image: image-set(url(../assets/more-dog-night.avif) type('image/avif'), url(../assets/more-dog-night.webp) type('image/webp')); }
+  #follower .early { background-image: url(../assets/walk-cat-night.webp); background-image: image-set(url(../assets/walk-cat-night.avif) type('image/avif'), url(../assets/walk-cat-night.webp) type('image/webp')); }
+  #company:global(.later) #follower .more { background-image: url(../assets/more-cat-night.webp); background-image: image-set(url(../assets/more-cat-night.avif) type('image/avif'), url(../assets/more-cat-night.webp) type('image/webp')); }
+  #you .early { background-image: url(../assets/walk-person-night.webp); background-image: image-set(url(../assets/walk-person-night.avif) type('image/avif'), url(../assets/walk-person-night.webp) type('image/webp')); }
+  #company:global(.later) #you .more { background-image: url(../assets/more-person-night.webp); background-image: image-set(url(../assets/more-person-night.avif) type('image/avif'), url(../assets/more-person-night.webp) type('image/webp')); }
+  #company:global(.both) #you .spare.early { background-image: url(../assets/walk-person-dry-night.webp); background-image: image-set(url(../assets/walk-person-dry-night.avif) type('image/avif'), url(../assets/walk-person-dry-night.webp) type('image/webp')); }
+  #company:global(.both) #you .spare.more { background-image: url(../assets/more-person-dry-night.webp); background-image: image-set(url(../assets/more-person-dry-night.avif) type('image/avif'), url(../assets/more-person-dry-night.webp) type('image/webp')); }
+  #umbrella { background-image: url(../assets/walk-umbrella-night.webp); background-image: image-set(url(../assets/walk-umbrella-night.avif) type('image/avif'), url(../assets/walk-umbrella-night.webp) type('image/webp')); }
+  :global([data-theme=light]) #dog .early { background-image: url(../assets/walk-dog-dusk.webp); background-image: image-set(url(../assets/walk-dog-dusk.avif) type('image/avif'), url(../assets/walk-dog-dusk.webp) type('image/webp')); }
+  :global([data-theme=light]) #company:global(.later) #dog .more { background-image: url(../assets/more-dog-dusk.webp); background-image: image-set(url(../assets/more-dog-dusk.avif) type('image/avif'), url(../assets/more-dog-dusk.webp) type('image/webp')); }
+  :global([data-theme=light]) #follower .early { background-image: url(../assets/walk-cat-dusk.webp); background-image: image-set(url(../assets/walk-cat-dusk.avif) type('image/avif'), url(../assets/walk-cat-dusk.webp) type('image/webp')); }
+  :global([data-theme=light]) #company:global(.later) #follower .more { background-image: url(../assets/more-cat-dusk.webp); background-image: image-set(url(../assets/more-cat-dusk.avif) type('image/avif'), url(../assets/more-cat-dusk.webp) type('image/webp')); }
+  :global([data-theme=light]) #you .early { background-image: url(../assets/walk-person-dusk.webp); background-image: image-set(url(../assets/walk-person-dusk.avif) type('image/avif'), url(../assets/walk-person-dusk.webp) type('image/webp')); }
+  :global([data-theme=light]) #company:global(.later) #you .more { background-image: url(../assets/more-person-dusk.webp); background-image: image-set(url(../assets/more-person-dusk.avif) type('image/avif'), url(../assets/more-person-dusk.webp) type('image/webp')); }
+  :global([data-theme=light]) #company:global(.both) #you .spare.early { background-image: url(../assets/walk-person-dry-dusk.webp); background-image: image-set(url(../assets/walk-person-dry-dusk.avif) type('image/avif'), url(../assets/walk-person-dry-dusk.webp) type('image/webp')); }
+  :global([data-theme=light]) #company:global(.both) #you .spare.more { background-image: url(../assets/more-person-dry-dusk.webp); background-image: image-set(url(../assets/more-person-dry-dusk.avif) type('image/avif'), url(../assets/more-person-dry-dusk.webp) type('image/webp')); }
+  :global([data-theme=light]) #umbrella { background-image: url(../assets/walk-umbrella-dusk.webp); background-image: image-set(url(../assets/walk-umbrella-dusk.avif) type('image/avif'), url(../assets/walk-umbrella-dusk.webp) type('image/webp')); }
+  /* It turns about the hand that holds it. */
+  #umbrella { --unit: calc(var(--big) / 1.5 * 1.12); position: absolute; left: calc(var(--unit) * -1.238); bottom: calc(var(--unit) * -.27); width: calc(var(--unit) * 2.4769); height: calc(var(--unit) * 1.3846); background-size: 800% 200%; transform-origin: 49.982% 80.5%; will-change: transform; transition: filter 1.2s; }
+  #umbrella:global(.gone) { display: none; }
+  .pet::before, #you::before { content: ""; position: absolute; z-index: -1; left: 18%; right: 18%; bottom: -3%; height: 12%; border-radius: 50%; background: radial-gradient(closest-side, #000a, transparent); }
+  #hello { position: absolute; left: 34%; width: 32%; bottom: 0; height: 94%; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+  .pet:global(.hop) .fig { animation: hop .5s ease-out; }
+  @keyframes hop { 15% { transform: scale(1.07, .9); } 50% { transform: translateY(-20%) scale(.95, 1.06); } 85% { transform: scale(1.06, .93); } }
+
+  /* The left edge is where the light is, so the person stands a little behind it. */
+  #you { height: var(--big); width: calc(var(--big) * 1.2); margin-left: calc(var(--big) * -.715); }
+  #you::before { left: 38%; right: 38%; height: 7%; bottom: -1%; }
+  .body { position: absolute; inset: 0; }
+  /* It hangs from the hand, and swings from there. */
+  #lantern { position: absolute; left: 59.6%; bottom: 19%; height: calc(var(--big) * .33); width: calc(var(--big) * .152); margin-left: calc(var(--big) * -.076); transform-origin: 50% 6%; }
+  #lantern .out, #lantern .lit { position: absolute; inset: 0; background: url(../assets/walk-lantern-night.webp) 100% 0 / 200% 100%; }
+  #lantern .lit { background-position: 0 0; transition: opacity 1.2s; }
+  :global([data-theme=light]) #lantern :is(.out, .lit) { background-image: url(../assets/walk-lantern-dusk.webp); }
+  .halo { position: absolute; left: 50%; top: 60%; width: calc(var(--tall) * 3.4); height: calc(var(--tall) * 3.4); margin: calc(var(--tall) * -1.7); border-radius: 50%; background: radial-gradient(closest-side, #ffc87a66, #ffae5226 40%, transparent); transition: opacity 1.2s; animation: flicker 3.4s ease-in-out infinite; }
+  /* Two moths that can't keep away. One movement goes across and the other up and down, so they never fly the same ring twice. */
+  .moth { position: absolute; left: 59%; bottom: 34%; animation: across 2.9s ease-in-out infinite alternate; transition: opacity .8s; }
+  .moth i { display: block; width: 3px; height: 3px; border-radius: 50%; background: #ffe9bd; box-shadow: 0 0 5px 1px #ffcf8a99; animation: updown 1.7s ease-in-out infinite alternate; }
+  .moth + .moth { animation-duration: 3.7s; animation-delay: -2s; } .moth + .moth i { width: 2px; height: 2px; animation-duration: 2.3s; animation-delay: -1s; }
+  @keyframes across { from { transform: translateX(calc(var(--tall) * -.34)); } to { transform: translateX(calc(var(--tall) * .42)); } }
+  @keyframes updown { from { transform: translateY(calc(var(--tall) * .3)); } to { transform: translateY(calc(var(--tall) * -.36)); } }
+  @keyframes flicker { 0%, 100% { transform: none; } 22% { transform: scale(1.04); } 38% { transform: scale(.97); } 61% { transform: scale(1.06); } 80% { transform: scale(.99); } }
+  /* Under the full moon you don't need it any more. */
+  :global(.put-out) :is(.lit, .halo, .moth) { opacity: 0; }
+  :global(.put-out) :is(.fig, #umbrella) { filter: brightness(.66) saturate(.62); }
+  @media (max-width: 820px) { #company { --tall: clamp(36px, 5.6svh, 52px); } }
+  @media (min-width: 821px) and (max-width: 1100px) { #company { --tall: clamp(42px, 6.7svh, 64px); } }
+  @media (prefers-reduced-motion: reduce) { .moth { display: none; } .halo, .fig { animation: none !important; } }
+</style>

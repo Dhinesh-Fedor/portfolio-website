@@ -3,24 +3,31 @@ import '../styles/themes.css';
 import '../styles/global.css';
 import { site } from '../data/site.js';
 import { asset } from '../lib/asset.js';
+import { pairs } from '../data/pairs.js';
+
+const { open } = Astro.props;
+const project = pairs.find((p) => p.slug === open);
+const title = project ? `${project.name} · ${site.title}` : site.tab;
+const description = project ? `${project.question} ${project.text}` : site.description;
+const here = asset(project ? `work/${project.slug}/` : '');
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" class:list={[{ open: project }]} data-home={asset('')} data-tab={site.tab}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{site.tab}</title>
-    <meta name="description" content={site.description} />
-    <meta property="og:title" content={site.tab} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
     <meta property="og:type" content="website" />
-    {Astro.site && <meta property="og:url" content={new URL(asset(''), Astro.site)} />}
+    {Astro.site && <meta property="og:url" content={new URL(here, Astro.site)} />}
     {Astro.site && <meta property="og:image" content={new URL(asset('preview.png'), Astro.site)} />}
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="A moon over dark hills and a small lit house, beside the words: I look into machines, and up at the sky." />
     <meta name="twitter:card" content="summary_large_image" />
-    {Astro.site && <link rel="canonical" href={new URL(asset(''), Astro.site)} />}
-    <meta property="og:description" content={site.description} />
+    {Astro.site && <link rel="canonical" href={new URL(here, Astro.site)} />}
+    <meta property="og:description" content={description} />
     <meta name="theme-color" content="#05080a" />
     <script is:inline>
       // Runs before anything is drawn. Every visit opens in the rain; the theme is the one you chose last, dark at first.
@@ -29,6 +36,7 @@ import { asset } from '../lib/asset.js';
         try { if (localStorage.getItem('theme') === 'light') page.dataset.theme = 'light'; } catch (e) { /* storage is off */ }
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         history.scrollRestoration = 'manual';
+        if (page.classList.contains('open')) return; // a link to a project goes straight to it
         if (location.hash) history.replaceState(null, '', location.pathname + location.search); // the opening is at the top
         page.classList.add('intro');
         // If the opening script never loads, show the page anyway.
@@ -36,7 +44,8 @@ import { asset } from '../lib/asset.js';
       })(document.documentElement);
     </script>
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
-    <link rel="preload" href={asset('fonts/plex-600.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={asset('fonts/newsreader.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={asset('fonts/hanken-grotesk.woff2')} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
